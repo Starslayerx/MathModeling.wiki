@@ -110,4 +110,4 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | minimum fmin | 取最小值 fmin忽略Nan |
 | mod | 取余数 |
 | copysign | 将第二个数组符号给第一个数组 |
-| greater greater_equal less less_equal equal not_equal logical_and logical_or logical_xor \| > >= < <= == != & | ^ |
+| greater greater_equal less less_equal equal not_equal logical_and logical_or logical_xor | > >= < <= == != & \| ^ |
