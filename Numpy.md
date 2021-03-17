@@ -64,3 +64,25 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | split | $\uparrow$ ((a,b),axis=0/1) |
 | dsplit | (a,n)深度分割数组 |
 | tolist | 将数组转化为python列表 |
+| a.T | 将数组a转置 |
+| transpose() | 转轴 |
+| swapaxes() | 换轴 |
+
+### 运算
+- 基础运算
+| 运算 | 含义 |
+| :--- | :--- |
+| + - * / (add, substract, multiply, devide) | 四则运算  |
+| ** & | ^ (square and or xor) | 求幂 集合运算  |
+| > >= < <= == != | 比较运算 |
+| where(a>10, -1, 0) | 对每个元素进行 a>10?-1:0 运算|
+
+- 一元通用函数
+| 一元通用函数 | 说明 |
+| :--------- | :-- |
+| abs fabs | 整数 浮点数的绝对值 |
+| sqrt | $\sqrt$ |
+| square | $^2$ 平方 |
+| exp(x) | $e^x$ |
+| log log10 log2 log1p | $ln lg log_2 log_{1+x}$ |
+| modf(a/b) | [0:小数部分, 1:整数部分] |
