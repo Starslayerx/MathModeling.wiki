@@ -86,5 +86,5 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | sqrt | $\sqrt{}$ |
 | square | $^2$ 平方 |
 | exp(x) | $e^x$ |
-| log log10 log2 log1p | $ln lg log_2 log_{1+x}$ |
+| log log10 log2 log1p | $ln\ lg\ log_2\ log_{1+x}$ |
 | modf(a/b) | [0:小数部分, 1:整数部分] |
