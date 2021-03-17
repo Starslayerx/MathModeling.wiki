@@ -53,3 +53,14 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | reisze | 改变数组形状 |
 | c_ | c_[a,b] 构造分块数组[a,b] |
 | r_ | r_[a,b] 构造分块数组 $[^a_b]$ |
+| ravel | 返回水平展开数组视图 |
+| flatten | $\uparrow$ 但会重新分配空间 |
+| hstack | ((a,b))横向结合数组a b |
+| vstack | ((a,b))纵向结合数组a b |
+| concatenate | $\uparrow$ ((a,b),axis=0/1) |
+| dstack | ((a,b))深度组合a b |
+| hsplit | 横向分割 |
+| vsplit | 纵向分割 |
+| split | $\uparrow$ ((a,b),axis=0/1) |
+| dsplit | (a,n)深度分割数组 |
+| tolist | 将数组转化为python列表 |
