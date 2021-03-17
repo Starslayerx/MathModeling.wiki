@@ -115,6 +115,6 @@ plt.imshow(z, cmap=plt.cm.gray)
 plt.colorbar()  
 plt.title('Image plot of $\sqrt{x^2+y^2}$')  
 ```
-![$\sqrt{x^2+y^2}$](https://github.com/Starslayerx/MathModeling/blob/master/resources/figure.png)
+![$\sqrt{x^2+y^2}$](https://github.com/Starslayerx/MathModeling/blob/master/resources/figurexy.png)
 
 - 数学统计方法
