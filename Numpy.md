@@ -52,4 +52,4 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | reshape | 返回相应形状视图 |
 | reisze | 改变数组形状 |
 | c_ | c_[a,b] 构造分块数组[a,b] |
-| r_ | r_[a,b] 构造分块数组 $\begin{vmatrix}a\\b \end{vmatrix}$ |
+| r_ | r_[a,b] 构造分块数组 $\begin{bmatrix}a \\ b \end{bmatrix}$ |
