@@ -16,11 +16,11 @@ import numpy as np
 | ones | 根据**给定数据**大小，生成全1数组 |
 | ones_like | 根据所给的**数组**大小，生成全1数组 |
 | zeros | 全0数组 |
-| zeros_like |  |
+| zeros_like | $\uparrow$ |
 | empty | 未初始化数组 |
-| empty_like |  |
+| empty_like | $\uparrow$  |
 | full | 生成**指定数值**的数组 |
-| full_like |  |
+| full_like | $\uparrow$  |
 | eye | (a, b) 生成a x b大小特征矩阵 |
 | identity | (a) 生成 a x a 大小特征矩阵 |
 | linspace | (a, b, n) 从a到b平均产生n个数,含n |
