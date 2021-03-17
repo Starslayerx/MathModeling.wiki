@@ -5,6 +5,7 @@ Numpy的基本对象有ndarray多维数组类型(n-dimensional array object)和u
 ```python
 import numpy as np
 ```
+
 -----------------------
 ## 数组
 ### 创建数组
@@ -51,4 +52,17 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | reshape | 返回相应形状视图 |
 | reisze | 改变数组形状 |
 | c_ | c_[a,b] 构造分块数组[a,b] |
-| r_ | r_[a,b] 构造分块数组[ab]
+| r_ | r_[a,b] 构造分块数组[ab] |
+
+
+Let $U$ be an open subset of the complex plane $\mathbb{C}$, and suppose the closed disk
+$D$ defined as
+$$
+D = \bigl\\{z:|z-z_{0}|\leq r\bigr\\}
+$$
+is completely contained in $U$. Let $f: U\to\mathbb{C}$ be a holomorphic function, and
+let $\gamma$ be the circle, oriented counterclockwise, forming the boundary of $D$. Then
+for every $a$ in the interior of $D$,
+$$
+f(a) = \frac{1}{2\pi i} \oint _{\gamma}\frac{f(z)}{z-a} dz.
+$$
