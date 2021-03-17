@@ -81,7 +81,7 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | 一元通用函数 | 说明 |
 | :--------- | :-- |
 | abs fabs | 整数 浮点数的绝对值 |
-| sqrt | $\sqrt$ |
+| sqrt | $\sqrt{}$ |
 | square | $^2$ 平方 |
 | exp(x) | $e^x$ |
 | log log10 log2 log1p | $ln lg log_2 log_{1+x}$ |
