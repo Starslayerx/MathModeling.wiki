@@ -1,6 +1,4 @@
 [![green-pi](https://img.shields.io/badge/Rendered%20with-Green%20Pi-00d571?style=flat-square)](https://github.com/nschloe/green-pi?activate&inlineMath=$)  
-
-<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=default"></script>
 Numpy的基本对象有ndarray多维数组类型(n-dimensional array object)和ufunc通用函数类型(universal function object).
 - ndarray即多维数组，是一个灵活快捷的python容器
 - ufunc则是对数组进行处理的通用函数，此外numpy也有许多内置的通用函数类型
