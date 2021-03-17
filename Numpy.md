@@ -103,16 +103,16 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | greater greater_equal less less_equal equal not_equal logical_and logical_or logical_xor | > >= < <= == != & \| ^ 用符号也可以 |
 | where(bool表达式, a, b) | 根据布尔(数组)选择ab中的元素 |
 | meshgrid() | 两个坐标轴上的点在平面上画网格 |
-
-> import  matplotlib.pyplot as plt
-> import numpy as np
-> 
-> points = np.arange(-5, 5, 0.01)
-> xs, ys = np.meshgrid(points, points)
-> z = np.sqrt(xs ** 2, ys ** 2)
-> plt.imshow(z, cmap=plt.cm.gray)
-> plt.colorbar()
-> plt.title('Image plot of $\sqrt{x^2+y^2}$')
+使用meshgrid()绘制网格
+> import  matplotlib.pyplot as plt  
+> import numpy as np  
+>   
+> points = np.arange(-5, 5, 0.01)  
+> xs, ys = np.meshgrid(points, points)  
+> z = np.sqrt(xs ** 2, ys ** 2)  
+> plt.imshow(z, cmap=plt.cm.gray)  
+> plt.colorbar()  
+> plt.title('Image plot of $\sqrt{x^2+y^2}$')  
 
 
 - 数学统计方法
