@@ -7,7 +7,6 @@ import numpy as np
 ```
 
 -----------------------
-## 数组
 ### 创建数组
 | 函数 | 描述 |
 | :----- | :------ |
@@ -175,12 +174,23 @@ np.dot(x, y)
 | seed | 种子 |
 | permutation | 返回一个序列的随机序列 |
 | shuffle | 随即排列一个序列 |
-| rand | 均匀分布随机样本 |
 | randint | 从给定范围抽取样本 |
+| **统计学分布** | |
+| rand | 均匀分布随机样本 |
+| uniform | 均匀[low,high)分布 |
 | randn | 均值0方差1的正态分布 |
-| binomial | 二项分布 |
 | normal | 正态(高斯)分布 |
+| multivariate_normal | 多元正态分布 |
+| binomial | 二项分布 |
+| geometric | 几何分布 |
+| hypergeometric | 超几何分布 |
+| poisson | 泊松分布 |
 | beta | $beta$分布 |
 |chisquare | 卡方分布 |
 | gamma | 伽玛分布 |
-| uniform | 均匀[0,1)分布 |
+| lognormal | 对数正态分布 |
+| multinomial | 多项式分布 |
+
+
+
+### 文件读取
