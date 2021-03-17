@@ -130,6 +130,57 @@ plt.title('Image plot of $\sqrt{x^2+y^2}$')
 | cumpord | 从1开始累乘(axis) |
 
 - 布尔数组方法
+布尔值会被强制为1和0,因此sum()可以计算布尔数组中True的个数
+
 | 方法 | 描述 |
 | :--- | :--- |
+| any | 是否存在True |
 | all | 是否都是True |
+| sort | 排序(axis) |
+| **集合操作** | |
+| unique(x) | 计算x的唯一值，并排序 |
+| intersect1d(x, y) | x y的交集，并排序 |
+| union1d(x, y) | x y的并集，并排序 |
+| 1n1d(x, y) | 判断x是否在y中，布尔数组 |
+| setdiff1d(x, y) | x-y差集 |
+| setxor1d(x, y) | 异或集 |
+
+### 线性代数
+- 矩阵乘法(内积)
+```python
+# 以下两种等价
+x @ y
+np.dot(x, y)
+```
+- numpy.linalg 模块集成了许多线性代数的函数
+
+| 函数 | 描述 |
+| :---- | :---- |
+| diag | 方阵的对角元素$\leftrightarrow$一维数组 |
+| dot | 矩阵点乘 |
+| trace | 对角元素和 |
+| det | 矩阵行列式 |
+| eig | 特征值 和 特征向量 |
+| inv | 逆矩阵 |
+| pinv | Moore-Penrose伪逆矩阵 |
+| qr | QR分解 |
+| svd | 奇异分解 |
+| solve | 求解$Ax=b$，其中A为方阵 |
+| lstsq | 计算$Ax=b$最小二乘解 |
+
+
+### 伪随机数
+| 函数 | 描述 |
+| :---- | :--- |
+| seed | 种子 |
+| permutation | 返回一个序列的随机序列 |
+| shuffle | 随即排列一个序列 |
+| rand | 均匀分布随机样本 |
+| randint | 从给定范围抽取样本 |
+| randn | 均值0方差1的正态分布 |
+| binomial | 二项分布 |
+| normal | 正态(高斯)分布 |
+| beta | $beta$分布 |
+|chisquare | 卡方分布 |
+| gamma | 伽玛分布 |
+| uniform | 均匀[0,1)分布 |
