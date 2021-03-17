@@ -85,6 +85,29 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | abs fabs | 整数 浮点数的绝对值 |
 | sqrt | $\sqrt{}$ |
 | square | $^2$ 平方 |
-| exp(x) | $e^x$ |
-| log log10 log2 log1p | $ln\ lg\ log_2\ log_{1+x}$ |
+| exp | $e^x$ |
+| log log10 log2 log1p | $ln\ lg\ log_2\ log_{(1+x)}$ |
+| sign | 计算符号值1(正数) 0(0) -1(复数) |
+| ceil | 最高整数值 |
+| floor | 最小整数值 |
+| rint | 保留整数 |
 | modf(a/b) | [0:小数部分, 1:整数部分] |
+| isnan | 是否为nan |
+| isfinite isinf | 是否有限 是否无限 |
+| cos cosh sin sinh tan tanh | 三角函数 |
+| arccos arcsin arctan arccosh arcsinh arctanh | 反三角函数 |
+| logical_not | ~ 按位取反 |
+
+- 二元通用函数
+
+| 函数 | 说明 | 
+| :--- | :--- |
+| add | + |
+| substract | - |
+| divede floor_divide | / //(整除) |
+| power | $a^b$ |
+| maximum fmax | 取最大值 fmax忽略Nan |
+| minimum fmin | 取最小值 fmin忽略Nan |
+| mod | 取余数 |
+| copysign | 将第二个数组符号给第一个数组 |
+| greater greater_equal less less_equal equal not_equal logical_and logical_or logical_xor \| > >= < <= == != & | ^ |
