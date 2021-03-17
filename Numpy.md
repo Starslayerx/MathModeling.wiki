@@ -44,7 +44,7 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | 布尔索引 | 使用和数组size相同的布尔数组 | a[~isnan(a)] |
 | 神奇索引 | 将下表替换为列表访问: a[ [行], [列] ] | a[ [1:3], [4, 5] ] |
 
-### 改变数组
+### 数组变形
 | 函数 | 说明 |
 | :--- | :--- |
 | delete | (a, n, axis=0/1) 删除数组a的第n行/列 |
@@ -67,6 +67,8 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | a.T | 将数组a转置 |
 | transpose() | 转轴 |
 | swapaxes() | 换轴 |
+
+### 数组运算
 
 - 一元通用函数  
 
@@ -101,6 +103,7 @@ ndarray对象和python列表不同点在于，ndarray中的对象必须都是同
 | mod | 取余数 |
 | copysign | 将第二个数组符号给第一个数组 |
 | greater greater_equal less less_equal equal not_equal logical_and logical_or logical_xor | > >= < <= == != & \| ^ 用符号也可以 |
+| **逻辑操作** | |
 | where(bool表达式, a, b) | 根据布尔(数组)选择ab中的元素 |
 | meshgrid() | 两个坐标轴上的点在平面上画网格 |
 
@@ -118,3 +121,15 @@ plt.title('Image plot of $\sqrt{x^2+y^2}$')
 ![$\sqrt{x^2+y^2}$](https://github.com/Starslayerx/MathModeling/blob/master/resources/figurexy.png)
 
 - 数学统计方法
+| 方法 | 描述 |
+| sum | 元素和 (可选 axis=0/1) |
+| std var | 标准差 方差(axis可选) |
+| max min | 最大最小值(axis) |
+| argmax argmin | 最大最小值的位置(axis) |
+| cumsum | 从0开始累和(axis) |
+| cumpord | 从1开始累乘(axis) |
+
+- 布尔数组方法
+| 方法 | 描述 |
+| :--- | :--- |
+| all | 是否都是True |
