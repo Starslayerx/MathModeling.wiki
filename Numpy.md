@@ -1,7 +1,5 @@
 [![green-pi](https://img.shields.io/badge/Rendered%20with-Green%20Pi-00d571?style=flat-square)](https://github.com/nschloe/green-pi?activate&inlineMath=$)  
-Numpy的基本对象有ndarray多维数组类型(n-dimensional array object)和ufunc通用函数类型(universal function object).
-- ndarray即多维数组，是一个灵活快捷的python容器
-- ufunc则是对数组进行处理的通用函数，此外numpy也有许多内置的通用函数类型
+Numpy的基本对象: ndarray多维数组类型(n-dimensional array object),多维数组，是一个灵活快捷的python容器
 ```python
 import numpy as np
 ```
@@ -120,6 +118,7 @@ plt.title('Image plot of $\sqrt{x^2+y^2}$')
 ![$\sqrt{x^2+y^2}$](https://github.com/Starslayerx/MathModeling/blob/master/resources/figurexy.png)
 
 - 数学统计方法
+
 | 方法 | 描述 |
 | sum | 元素和 (可选 axis=0/1) |
 | std var | 标准差 方差(axis可选) |
@@ -175,7 +174,7 @@ np.dot(x, y)
 | permutation | 返回一个序列的随机序列 |
 | shuffle | 随即排列一个序列 |
 | randint | 从给定范围抽取样本 |
-| **统计学分布** | |
+| **分布函数** | |
 | rand | 均匀分布随机样本 |
 | uniform | 均匀[low,high)分布 |
 | randn | 均值0方差1的正态分布 |
@@ -191,6 +190,47 @@ np.dot(x, y)
 | lognormal | 对数正态分布 |
 | multinomial | 多项式分布 |
 
-
-
 ### 文件读取
+1. 文本文件读取
+- savetxt() 和 loadtxt()
+> savetxt('file_name', array_name, fmt='%d', delimiter=',')  
+>   将数组存入文件  
+>   fmt = '%d'保存为整数格式 '%f'浮点数  
+>   delimiter = ',' 以逗号作为分隔符    
+>   
+> loadtxt('file_name') 读取文件,返回浮点型数组
+
+- genfromtxt 读取文本文件数据
+```python
+genfromtxt(fname, dtype=<class 'float'>, comments='#', delimiter=None, 
+skip_header=0, skip_footer=0, converters=None, missing_values=None, 
+filling_values=None, usecols=None, names=None, excludelist=None, 
+deletechars=None, replace_space='-', autostrip=False, case_sensitive=True,
+defaultfmt='f%i', unpack=None, usemask=False, loose=True, invalid_rise=True, 
+max_rows=None, encoding='bytes')
+```
+
+| genfromtxt函数参数 |解释 |
+| :--- | :--- |
+| fname | 文件名 |
+| dtype | 读入数据类型，默认浮点型;若含有字符则要指定为str |
+| comments | 指定注释符合 |
+| delimiter | 数据分列隔符 |
+| skip_header | 跳过行数(默认不跳过) |
+| skip_footer | 跳过尾数(默认不跳过) |
+| converters | 将指定列数据转化为其他值 |
+| missing_values | 指定缺失值的标记 |
+| filling_values | 指定缺失值的填充值 |
+| usecols | 指定要读入的列 |
+| names | 为读入列设置名称 |
+| max_rows | 最大读入行 |
+| encoding | 指定编码，若为中文要自行指定 |
+
+2. 二进制文件读取
+- tofile() 和 fromfile()
+tofile函数将数组以二进制形式写入文件，fromefile从二进制文件中读取数组
+
+- load() save() save()
+这三个函数将数组存储为Numpy专用的格式  
+savez可以存入多个数组
+> savez(file_name, a, b, c, ...)
