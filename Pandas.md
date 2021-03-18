@@ -12,3 +12,21 @@ Series是一维的数组型对象，内部嵌套了一个一维的ndarry类型�
 *(交互式环境下索引在左，值在右)* 
 $ \\ $  
 Series可以执行numpy中的数组运算，运算会作用在values即其内嵌的ndarray上。
+**生存Series序列**主要有以下几种方法:
+1. 使用一维ndarray生成Series
+   ```python
+   # index默认从0开始，也可以自行指定
+   pd.Series(np.arange(5), index=['a', 'b', 'c', 'd', 'e'])
+   ```
+2. 使用列表或元组构建
+   ```python
+   pd.Series([1,2,3,...])
+   pd.Series((4,5,6,...))
+   ```
+3. 使用字典构建
+   ${^{键\rightarrow index}_{值\rightarrow values}$
+   ```python
+   pd.Series({},index=...)
+   ```
+> 若修改index后，多出的index对应的值为NaN，缺少的index及其对应的值会消失
+4. 使用DataFrame类型中的某一列构建
