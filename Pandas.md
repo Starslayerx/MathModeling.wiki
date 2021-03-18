@@ -89,7 +89,7 @@ DataFrame.reindex()函数可以重建索引
   axis: 删除指定的index行或columns列  
   inplace: 表示是否改变原对象
 
-- **选择数据**
+- **选择数据**  
   使用loc和iloc选择数据
   ```python
   # 使用索引名选取数据
