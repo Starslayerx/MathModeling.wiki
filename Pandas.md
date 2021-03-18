@@ -109,3 +109,6 @@ DataFrame.reindex()函数可以重建索引
   | df.at[label_i, label_j ] | 根据行列访问单个元素 |
   | df.iat[label_i, label_j ] | $\uparrow$ |
   | get_value set_value | 根据行和列设置单个值 |
+
+### 算术与填充
+Series或DataFrame相加时会对索引做并集，唯一索引的值变成NaN
