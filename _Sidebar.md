@@ -9,4 +9,4 @@
 - [文件读取](https://github.com/Starslayerx/MathModeling/wiki/Numpy#%E6%96%87%E4%BB%B6%E8%AF%BB%E5%8F%96)
 
 ### [Pandas](https://github.com/Starslayerx/MathModeling/wiki/Pandas)
-- [Pandas基础数据类型](https://github.com/Starslayerx/MathModeling/wiki/Pandas#pandas%E5%9F%BA%E6%9C%AC%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
+- [Pandas基础数据类型](https://github.com/Starslayerx/MathModeling/wiki/Pandas#pandas%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
