@@ -8,5 +8,6 @@ import pandas as pd
 Series是一维的数组型对象，内部嵌套了一个一维的ndarry类型，并含有数据标签index。 分别可以通过`values`和`index`属性来获取数据值和标签.  
 此外还有`deype`属性表示数据类型，Series.index和Series本身都有有`name`属性表示其名称  
 &emsp; ![Series](https://github.com/Starslayerx/MathModeling/blob/master/resources/series.svg)  
-*(交互式环境下索引在左，值在右)* $$\\$$
+*(交互式环境下索引在左，值在右)* 
+$ \\ $
 Series可以执行numpy中的数组运算，运算会作用在values即其内嵌的ndarray上。
