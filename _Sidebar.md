@@ -10,3 +10,4 @@
 
 ### [Pandas](https://github.com/Starslayerx/MathModeling/wiki/Pandas)
 - [Pandas基础数据类型](https://github.com/Starslayerx/MathModeling/wiki/Pandas#pandas%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
+- [索引](https://github.com/Starslayerx/MathModeling/wiki/Pandas#%E7%B4%A2%E5%BC%95)
