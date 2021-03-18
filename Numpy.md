@@ -120,6 +120,7 @@ plt.title('Image plot of $\sqrt{x^2+y^2}$')
 - 数学统计方法
 
 | 方法 | 描述 |
+| :---- | :---- |
 | sum | 元素和 (可选 axis=0/1) |
 | std var | 标准差 方差(axis可选) |
 | max min | 最大最小值(axis) |
