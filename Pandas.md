@@ -65,7 +65,28 @@ Index为索引对象，Series和DataFrame都有索引对象，但不一定就是
 | is_unique | 索引是否唯一 |
 | unique | 去除重复索引 |
 
+### 索引
 
+- **重建索引**  
+DataFrame.reindex()函数可以重建索引
+   ```python
+   DataFrame.reindex(labels=None, index=None, columns=None, axis=None, method=None, copy=True, level=None, fill_value=nan, limit=None, tolerance=None)
+   ```
+reindex方法的参数
+| 参数 | 描述 |
+| :--- | :---- |
+| index | 可以为索引类型或者py其他数据结构，替换index(新的index的值不会继承原来位置的值，默认为Nan) |
+| columns | 替换columns索引 |
+| method | 'fill'向前填充, 'bfill'向后填充(对str类型没有用，str类型无法比大小) |
+| fill_value | 用于填充Nan |
+| limit | 向前后填充时填充的最大行数 |
+| copy | True总是复制底层数据 |
 
+- **删除行列**  
+```python
+pd.drop([], axis=0/1, inplace=True)
+```
+axis: 删除指定的index行或columns列  
+inplace: 表示是否改变原对象
 
-
+- ****
