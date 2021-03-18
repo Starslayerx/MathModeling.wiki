@@ -1,4 +1,5 @@
 [![green-pi](https://img.shields.io/badge/Rendered%20with-Green%20Pi-00d571?style=flat-square)](https://github.com/nschloe/green-pi?activate&inlineMath=$)  
+![Numpy](https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F3%2F31%2FNumPy_logo_2020.svg%2F1200px-NumPy_logo_2020.svg.png&f=1&nofb=1)  
 Numpy的基本对象: ndarray多维数组类型(n-dimensional array object),多维数组，是一个灵活快捷的python容器
 ```python
 import numpy as np
