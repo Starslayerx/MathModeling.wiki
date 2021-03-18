@@ -42,3 +42,30 @@ DataFrame为二维数据，行和列分别有索引'index'和'columns'，他们�
    pd.DataFrame(data=2d_array, index=[行索引], columns=[列索引], dtype='...')
    ```
    ![DataFrame](https://github.com/Starslayerx/MathModeling/blob/master/resources/dataframe.svg)
+   - 列: 通过`frame[column]`或`frame.column`都可以获取列，但后则只有在列名为python变量名时才有效，前者还可以用来添加一列。
+     若要删除列，可以使用`del`语句del frame[column]  
+   - 行: 行可以通过位置特殊属性`loc`进行选取
+   此外，还可以对行列进行转置`frame.T`，index将会和column交换
+
+--------------------------
+- **Index**  
+Index为索引对象，Series和DataFrame都有索引对象，但不一定就是Index，还可能为RangeIndex Int64Index等多种形式，但他们都是索引类型。
+
+| 一些索引对象的方法 | 描述 |
+| :-------------- | :--- |
+| append | 将额外索引粘贴到原索引，产生一个新索引 |
+| difference | 两个索引的差集 |
+| intersection | 交集 |
+| union | 并集 |
+| isin |每个值是否在传入容器中 |
+| delete | 将i位置元素删除，产生新索引 |
+| drop | 删除指定的元素，产生新索引 |
+| insert | 在i位置插入元素，产生新索引 |
+| is_monotonic | 是否递增 |
+| is_unique | 索引是否唯一 |
+| unique | 去除重复索引 |
+
+
+
+
+
