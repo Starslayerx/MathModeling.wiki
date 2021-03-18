@@ -24,7 +24,7 @@ Series可以执行numpy中的数组运算，运算会作用在values即其内嵌
    pd.Series((4,5,6,...))
    ```
 3. 使用字典构建  
-   $$ 字典构建方式 \left \{\begin{aligned} 键 \rightarrow index \\ 值 \rightarrow values \end{aligned} \right. $$
+   $$ 键 \rightarrow index \\ 值 \rightarrow values $$
    ```python
    pd.Series({},index=...)
    ```
