@@ -193,5 +193,42 @@ Series或DataFrame相加时会对索引做并集，唯一的索引值变成NaN�
   | 'first' | 相同按数据出现次序排名 |
   | 'dense' | 类似min，但名次不会间断(例如两个第二名,下一个是第三名) |
 
+### 统计与计算
+- **规约方法**  
+  `sum()`和`mean()`这类方法属于规约型方法，规约方法的可选参数如下
+  | 方法 | 描述 |
+  | :--- | :--- |
+  | axis | 0行向 1列向 |
+  | skipna | 排除缺失值 |
+  | level | 用于多层索引 |
+  
+  除了归约型还有累计型的方法，例如`cumsum()`，下面是一些常用的统计性方法的汇总
+  
+  | 方法 | 描述 |
+  | :--- | :--- |
+  | count | 非NA的个数 |
+  | describe | 计算各种信息的汇总集合 |
+  | min max | 计算最值 |
+  | argmin argmax | 计算最值索引位置 |
+  | idxmin idxmax | 最值下表 |
+  | quantile | 计算样本0~1之间的分位数 |
+  | sum | 加和 |
+  | mean | 均值 |
+  | median | 中位数 |
+  | mad | 平均值的平均绝对方差 |
+  | prod | 所有值的积 |
+  | var | 方差 |
+  | std | 标准差 |
+  | skew | 样本偏度(第三时刻) |
+  | kurt | 样本峰度(第四时刻) |
+  | cumsum | 累计值 |
+  | cummin cummax | 累积值的最大、最小值 |
+  | cumpord | 累计积 |
+  | diff | 第一个算术差值(时间序列) |
+  | pct_change | 计算百分比 |
+  | corr | 返回相关性矩阵 |
+  | cov | 返回协方差矩阵 |
+  | corriwth | DataFrame中的行或列对Series的相关性 |
+
 
 
