@@ -49,21 +49,21 @@ DataFrame为二维数据，行和列分别有索引'index'和'columns'，他们�
 
 --------------------------
 - **Index**  
-Index为索引对象，Series和DataFrame都有索引对象，但不一定就是Index，还可能为RangeIndex Int64Index等多种形式，但他们都是索引类型。
+  Index为索引对象，Series和DataFrame都有索引对象，但不一定就是Index，还可能为RangeIndex Int64Index等多种形式，但他们都是索引类型。
 
-| 一些索引对象的方法 | 描述 |
-| :-------------- | :--- |
-| append | 将额外索引粘贴到原索引，产生一个新索引 |
-| difference | 两个索引的差集 |
-| intersection | 交集 |
-| union | 并集 |
-| isin |每个值是否在传入容器中 |
-| delete | 将i位置元素删除，产生新索引 |
-| drop | 删除指定的元素，产生新索引 |
-| insert | 在i位置插入元素，产生新索引 |
-| is_monotonic | 是否递增 |
-| is_unique | 索引是否唯一 |
-| unique | 去除重复索引 |
+  | 一些索引对象的方法 | 描述 |
+  | :-------------- | :--- |
+  | append | 将额外索引粘贴到原索引，产生一个新索引 |
+  | difference | 两个索引的差集 |
+  | intersection | 交集 |
+  | union | 并集 |
+  | isin |每个值是否在传入容器中 |
+  | delete | 将i位置元素删除，产生新索引 |
+  | drop | 删除指定的元素，产生新索引 |
+  | insert | 在i位置插入元素，产生新索引 |
+  | is_monotonic | 是否递增 |
+  | is_unique | 索引是否唯一 |
+  | unique | 去除重复索引 |
 
 ### 元素索引
 
@@ -111,4 +111,87 @@ DataFrame.reindex()函数可以重建索引
   | get_value set_value | 根据行和列设置单个值 |
 
 ### 算术与填充
-Series或DataFrame相加时会对索引做并集，唯一索引的值变成NaN
+Series或DataFrame相加时会对索引做并集，唯一的索引值变成NaN。只有索引相同的元素才会进行运算
+| 算术方法 | 描述 |
+| :---- | :---- |
+| add, radd | + |
+| sub, rsub | - |
+| div, rdiv | / |
+| floordiv, rfoordiv | // |
+| mul, rmul | * |
+| pow, rpow | ** |
+> 可选参数： fill_value,用于填充NaN值  
+
+- **广播**
+  1. DataFrame减去或加上一个同列数的Sereis是，会将操作广播到每一行，即对每一行加减Series。  
+  2. Series中的索引会与列索引进行匹配，若有多的索引运算后的值为NaN。
+  3. 若要对行进行批评，广播到列，可修改参数`axis=1`
+
+- **重复索引**
+  索引可以有重复的值，使用这种索引时会返回所有该索引对应的值，可以使用`is_unique`属性判断索引是否唯一  
+  ```python
+  Index.is_unique
+  ```
+
+### 函数映射
+使用函数映射时Numpy中的通用函数对Pandas对象同样有效  
+
+- **apply函数**  
+  ```Python
+  DataFrame.apply(function)
+  ```
+  > 可选参数: axis = 0/1  
+
+  函数也可以自定义
+  ```Python
+  function =  lambda x: x.min() - x.max()
+  # 默认对每一列进行操作
+  df.apply(function) 
+  ```
+
+- **applymap和map**  
+  也可以applymap函数进行逐元素操作  
+  ```python
+  format = lambda x: '%2f" % x
+  # 转换每个元素的格式
+  df.applymap(format)
+  ```
+  applymap是对DataFrame进行操作，若要对Series的每个元素进行操作，可以使用map方法  
+  ```python
+  df.iloc[0].map(format)
+  ```
+
+### 排序和排名
+- **sort_index 对索引排序**   
+  sort_index可以对单个字母或数值类型索引进行排序
+  ```python
+  DataFrame.sort_index(axis = 0/1, ascending=True/False)
+  ```
+  > axis: 指定索引轴  
+  > ascending: 是否升序
+
+- **sort_values 对值排序**  
+  默认情况下缺失值会被排序在Series的尾部
+  ```python
+  Series.sort_values()
+  DataFrame.sort_values(by = [columns])
+  ```
+  > by: 参数用于指定列
+
+- **rank 排名**  
+  排名是将数据排序后，给数据分配一个名次，就像班级成绩的第几名一样  
+  ```python
+  Series.rank(method = ..., ascending = False/True)
+  DataFrame.rank(axis = 0/1)
+  ```
+  axis=0是匹配行，对列进行排名；下面method参数的选项
+  | 平级关系的方法 | 描述 |
+  | :--- | :--- |
+  | 'average' | 进行平均排名,相同数据会用平均数(默认) |
+  | 'min' | 最小排名，相同数据用小的那个(例如两个第二名,没有第三名,直接到第四名) |
+  | 'max' | 最大排名，相同数据用大的那个 |
+  | 'first' | 相同按数据出现次序排名 |
+  | 'dense' | 类似min，但名次不会间断(例如两个第二名,下一个是第三名) |
+
+
+
