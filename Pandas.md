@@ -202,7 +202,7 @@ Series或DataFrame相加时会对索引做并集，唯一的索引值变成NaN�
   | skipna | 排除缺失值 |
   | level | 用于多层索引 |
   
-  除了归约型还有累计型的方法，例如`cumsum()`，下面是一些常用的统计性方法的汇总
+  除了归约型还有**累计型**的方法，例如`cumsum()`，下面是一些常用的统计性方法的汇总
   
   | 方法 | 描述 |
   | :--- | :--- |
@@ -230,5 +230,9 @@ Series或DataFrame相加时会对索引做并集，唯一的索引值变成NaN�
   | cov | 返回协方差矩阵 |
   | corriwth | DataFrame中的行或列对Series的相关性 |
 
-
-
+  ### 唯一值与计数
+  前面给出了获得index唯一值的方法，要获得Series的唯一值可以使用`unique`方法,唯一值不会被排序，可以使用`uniques.sort()`，相应的，`value_counts`计算Series每个值的数量。`isin`对Series或DataFrame一列的数据进行检查，判断是否包含在参数中。相关的有`Index.get_indexer`方法，即对索引进行value_counts操作。  
+  ```python
+  Series.isin(['b', 'c'])  # 返回bool值列表
+  Index.get_indexer(['a', 'b'])
+  ```
