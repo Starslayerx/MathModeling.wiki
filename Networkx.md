@@ -141,3 +141,4 @@ import networkx as nx
 
     -   指定单个边的属性值：`G.add_edges_from([(2, 3, {'weight': 3.1}),(3, 4, {'weight': 2.1})])`仍需要传入一个列表，列表的每一项为一个元组类型如：(,start_node,end_node,{key:value})
 
+![image-20210110134251016](https://github.com/Starslayerx/MathModeling/blob/master/resources/networkx_studay.jpg)
