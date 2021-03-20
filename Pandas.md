@@ -237,7 +237,7 @@ Series或DataFrame相加时会对索引做并集，唯一的索引值变成NaN�
   Index.get_indexer(['a', 'b'])
   ```
 
-### 数据载入与存储
+### 数据载入与存储  
 - **文本数据的读写**
   pandas最常用的就是`read_csv`和`read_table`函数，下面是常用函数表
   | 函数 | 描述 |
