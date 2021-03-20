@@ -271,17 +271,19 @@ Series或DataFrame相加时会对索引做并集，唯一的索引值变成NaN�
     | 参数 | 描述 |
     | :--- | :--- |
     | path | 文件路径、URL、文件对象 |
-    | spe 或 delimiter | 分隔符 或 正则表达式 |
+    | spe 或 delimiter | 可以是分隔符或正则表达式 |
     | header | 作为列名的行号(默认0，第一行为列名)，None则为整数列名 |
     | index_col | 作为index的列名，默认index为0开始的整数(若要使用分层索引，则传入列表) |
     | names | 指定列名列表，header=None一起用 |
     | skiprows | 跳过的行号列表 |
+    | skip_footer | 跳过文件尾部的行数 |
+    | keip_blank_lines | 是否跳过空白行(默认True) |
     | na_values | 用于替换NA值的值 |
     | comment | 注释字符 |
     | parase_dates | 尝试将数据解析为datetime，默认False |
     | nrows | 读入前n行 |
+    | parse_dates | 若为True，则尝试解析数据框中的行索引。列表会被解析为日期列；嵌套列表会将某些列合并为日期列；字典会解析key对应的列为日期 |
     | chunksize | 用于迭代块的大小 |
-    | skip_footer | 跳过文件尾部的行数 |
     | encoding | Unicode文本编码 |
     | squeeze | 如果只有一行，返回Series |
     | thousands | 千位分隔符 |
@@ -320,14 +322,15 @@ Series或DataFrame相加时会对索引做并集，唯一的索引值变成NaN�
 - **读取Excel文件**
   ```python
   xlsx = pd.ExcelFile('file.xlsx')
-  pd.read_excel(xlsx, 'Sheet1') # 或 pd.read_excel('file.xlsx', 'Sheet1')
+  pd.read_excel(xlsx, 'Sheet1') 
+  # 或 pd.read_excel('file.xlsx', 'Sheet1')
   ```
   将pandas数据写入Excel数据中，必须先生成一个ExcelWriter，然后使用to_excel方法写入
   ```python
   writer = pd.ExcelWriter('example.xlsx')
-  DataFrame.to_excel(wirter, 'Sheet1') # 或 pd.to_excel('example.xlsx')
-  
-  writer.save()
+  DataFrame.to_excel(wirter, 'Sheet1') 
+  writer.save() 
+  # 或 pd.to_excel('example.xlsx')
   ```
 
  ### 处理缺失值  
