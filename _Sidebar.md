@@ -12,3 +12,7 @@
 - [Pandas基础数据类型](https://github.com/Starslayerx/MathModeling/wiki/Pandas#pandas%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
 - [元素索引](https://github.com/Starslayerx/MathModeling/wiki/Pandas#元素索引)
 - [算术与填充](https://github.com/Starslayerx/MathModeling/wiki/Pandas#算术与填充)
+- [函数映射](https://github.com/Starslayerx/MathModeling/wiki/Pandas#函数映射)
+- [排序和排名](https://github.com/Starslayerx/MathModeling/wiki/Pandas#排序和排名)
+- [统计与计算](https://github.com/Starslayerx/MathModeling/wiki/Pandas#统计与计算)
+- [唯一值与计数](https://github.com/Starslayerx/MathModeling/wiki/Pandas#唯一值与计数)
