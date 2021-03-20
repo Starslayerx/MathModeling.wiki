@@ -66,19 +66,16 @@ plt.plot(np.random.randn(50).cumsum(), 'k--')    # 直接绘制在最后一个�
 ```python
 plot(x, y, linestyle, linewidth, color, marker, markersize, markeredgecolor, markerfacecolor, markeredgewidth, label, alpha)
 ```
-其中x为x轴数值，y为y轴数值，此外也可以传入多个x1, y1, x2, y2同时绘制多个图，下面为其他参数解释:
-
-| 参数 | 说明 |
-| :--- | :--- |
-| linestyle | 折线类型，实线、虚线和点画线等 |
-| linewidth | 折线宽度 |
-| marker | 为折线图添加点，并设置形状 |
-| markersize | 点的大小 |
-| markeredgecolor | 点的边框颜色 |
-| markerfacecolor | 点的填充颜色 |
-| markeredgewidth | 点的边框宽度 |
-| label | 折线图标签 |
-| alpha | 折线图透明度 |
+其中x为x轴数值，y为y轴数值，此外也可以传入多个x1, y1, x2, y2同时绘制多个图，下面为其他参数解释:  
+- linestyle: 折线类型，实线、虚线和点画线等  
+- linewidth: 折线宽度  
+- marker: 为折线图添加点，并设置形状  
+- markersize: 点的大小  
+- markeredgecolor: 点的边框颜色  
+- markerfacecolor: 点的填充颜色  
+- markeredgewidth: 点的边框宽度  
+- label: 折线图标签  
+- alpha: 折线图透明度  
 
 还有绘制其他形状图形的常用函数  
 | 函数 | 说明 |
