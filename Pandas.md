@@ -314,3 +314,72 @@ Series或DataFrame相加时会对索引做并集，唯一的索引值变成NaN�
   > header: 是否写入columns列索引  
   > colmuns: 根据列名列表，选择性写入某些列  
 
+- **读取HDF5格式文件**  
+  HDF5是一个用于存储大量科学数组数据的文件格式，以C库的形式提供，并有许多其他语言的接口，例如Java、Julia、MATAB和Python。HDF代表分层数据格式，HDF5支持多种压缩模式的及时压缩，并使用于处理无法读入内存的超大型数据。
+
+- **读取Excel文件**
+  ```python
+  xlsx = pd.ExcelFile('file.xlsx')
+  pd.read_excel(xlsx, 'Sheet1') # 或 pd.read_excel('file.xlsx', 'Sheet1')
+  ```
+  将pandas数据写入Excel数据中，必须先生成一个ExcelWriter，然后使用to_excel方法写入
+  ```python
+  writer = pd.ExcelWriter('example.xlsx')
+  DataFrame.to_excel(wirter, 'Sheet1') # 或 pd.to_excel('example.xlsx')
+  
+  writer.save()
+  ```
+
+ ### 处理缺失值  
+
+  | NA处理方法 | 描述 |
+  | :-------- | :--- |
+  | dropna | 去除缺失值所在行列 |
+  | fillna | 填充缺失值 或 使用插值方法(例如'ffill' 'bfill') |
+  | isnull | 是否为缺失值的布尔值 |
+  | notnull | 与isnull相反 |
+
+- **过滤缺失值**  
+  使用dropna函数删除带有NA值的行
+  ```python
+  DataFrame.dropna(how='all', axis=0/1)
+  ```
+  参数`how`为all会去掉全为NA的行，若要对列操作使用axis参数即可  
+
+- **填充缺失值**  
+  fillna用于填充缺失值
+  ```python
+  DataFrame.fillna(0, inplace=False)
+  ```
+  fillna默认会返回一个新对象，而不是直接替代原对象，可以使用`inplace=True`直接填充原对象。除了填入单个值，也可以传入一个字典以对不同列设定不同的填充值。  
+
+  | fillna参数  | 描述 |
+  | :--------- | :---- |
+  | value | 标量值或字典型对象用于填充缺失值 |
+  | method | 插值方法，默认'ffill' |
+  | axis | 选取作用的轴，默认为0 |
+  | inplace | 修改调用的对象，而不是生成一个备份 |
+  | limit | 限制向前后填充的最大范围 |
+
+### 数据转换
+- **删除重复值**  
+  ```python
+  DataFrame.duplicated()
+  DataFrame.drop_duplicated(['k1', 'k2'], keep='last')
+  ```
+  `DataFrame.duplicated`返回一个布尔值Series，反应每行是否重复(True)  
+  `DataFrame.drop_duplicated`去除重复行后返回DataFrame，也可以传入列名列表，根据某些列判断是否重复并去除重复行。
+  以上方法都保留第一次出现的值，使用参数*keep=\'last\'* 保留最后重复出现的值。
+
+- **使用函数或映射进行数据转换**  
+  
+
+- **替代值**  
+  `replace`提供了更加直观的替换的特殊方法
+  ```python
+  DataFrame.replace(a, b)
+  ```
+  这里将a替换成b，a可以为单个值，也可以是单个列表，将列表中值都替换为b
+  
+
+  
