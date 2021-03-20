@@ -256,5 +256,61 @@ Series或DataFrame相加时会对索引做并集，唯一的索引值变成NaN�
   | read_sql | 将SQL查询结果读取为pandas的DataFrame |
   | read_stata | 读取Stata格式数据集 |
   | read_feather | 读取Feather二进制格式 |
-
   
+  - read_csv read_table函数  
+    ```python
+    pandas.read_csv('file_name', sep=',', header=None, names=[], index_col=[], na_values=['NULL'])
+    ```
+    参数:
+    > sep: 指定分隔符(默认csv就是逗号分隔的文本文件)  
+    > header: 默认第一行为列名, None自动分配整数列名, 也可以指定某一行为列名   
+    > names: 自己指定列名  
+    > index_col: 选取某一列为index，默认index为0开始的整数(若要使用分层索引，则传入列表)  
+    > na_values: 指定缺失值，也可以传入一个字典{'columns':['values']}来分别指定每列的补充值
+    
+    | 参数 | 描述 |
+    | :--- | :--- |
+    | path | 文件路径、URL、文件对象 |
+    | spe 或 delimiter | 分隔符 或 正则表达式 |
+    | header | 作为列名的行号(默认0，第一行为列名)，None则为整数列名 |
+    | index_col | 作为index的列名，默认index为0开始的整数(若要使用分层索引，则传入列表) |
+    | names | 指定列名列表，header=None一起用 |
+    | skiprows | 跳过的行号列表 |
+    | na_values | 用于替换NA值的值 |
+    | comment | 注释字符 |
+    | parase_dates | 尝试将数据解析为datetime，默认False |
+    | nrows | 读入前n行 |
+    | chunksize | 用于迭代块的大小 |
+    | skip_footer | 跳过文件尾部的行数 |
+    | encoding | Unicode文本编码 |
+    | squeeze | 如果只有一行，返回Series |
+    | thousands | 千位分隔符 |
+
+- **分块读入文本文件**  
+  
+  在读取大文件时，可以调整pandas的显示`pd.options.display.max_rows = 10`  
+  为了分块读取文件，可以指定`chunksize`作为每一块的行数
+  ```python
+  chunker = pd.read_csv('file.csv', chunksize=1000)
+  ```
+  read_csv返回的TextParse对象允许根据chunksize遍历文件
+  ```python
+  tot = pd.Series([])
+  for piece in chunker:
+      tot = tot.add(piece['key'].value_counts(), fill_values=0)
+  
+  tot = tot.sort_values(sacending=False)
+  ```
+
+- **将数据写入文本格式**
+  ```python
+  DataFrame.to_csv('file_name', spe='|', na_rep='NULL', index=False, header=False, columns=[])
+  ```
+  参数:  
+  > 若传入文件名，则保持到文件，也可以使用sys.stdout重定向输入到终端  
+  > spe: 定义分隔符  
+  > na_rep: 填充NaN值  
+  > index: 是否写入索引  
+  > header: 是否写入columns列索引  
+  > colmuns: 根据列名列表，选择性写入某些列  
+
