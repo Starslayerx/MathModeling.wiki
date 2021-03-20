@@ -236,3 +236,25 @@ Series或DataFrame相加时会对索引做并集，唯一的索引值变成NaN�
   Series.isin(['b', 'c'])  # 返回bool值列表
   Index.get_indexer(['a', 'b'])
   ```
+
+### 数据载入与存储
+- **文本数据的读写**
+  pandas最常用的就是`read_csv`和`read_table`函数，下面是常用函数表
+  | 函数 | 描述 |
+  | :--- | :--- |
+  | read_csv | 从文件 URL或文件类型对象读取有分隔的数据(默认,) |
+  | read_table | 从文件 URL或文件类型对象读取有分隔的数据(默认\t) |
+  | read_fwf | 从特定宽度格式文件读取数据(无分隔符) |
+  | read_clipboard | 同read_table，但是从剪贴板读取 |
+  | read_excel | 从Excel的xls或xlsx文件读取表格数据 |
+  | read_hdf | 读取pandas存储的HDF5文件 |
+  | read_html | 从HTML文件读取表格数据 |
+  | read_json | 从JSON字符串读取数据 |
+  | read_msgpack | 读取MessagePack二进制格式的pandas数据 |
+  | read_pickle | 读取python pickle格式存储的对象 |
+  | read_asa | 读取SAS系统中定制存储格式的SAS数据集 |
+  | read_sql | 将SQL查询结果读取为pandas的DataFrame |
+  | read_stata | 读取Stata格式数据集 |
+  | read_feather | 读取Feather二进制格式 |
+
+  
