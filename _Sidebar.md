@@ -17,3 +17,5 @@
 - [统计与计算](https://github.com/Starslayerx/MathModeling/wiki/Pandas#统计与计算)
 - [唯一值与计数](https://github.com/Starslayerx/MathModeling/wiki/Pandas#唯一值与计数)
 - [数据载入与存储](https://github.com/Starslayerx/MathModeling/wiki/Pandas#数据载入与存储)
+- [处理缺失值](https://github.com/Starslayerx/MathModeling/wiki/Pandas#处理缺失值)
+- [数据转换](https://github.com/Starslayerx/MathModeling/wiki/Pandas#数据转换)
