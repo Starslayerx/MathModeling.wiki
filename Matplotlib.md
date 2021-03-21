@@ -19,7 +19,7 @@ fig = plt.figure()
 此时的图为一个空白图，可以在该图上添加一个或多个子图
 - **使用add_subplot添加子图**
 ```python
-# 创建2*2个子图
+# 创建2*2个子图的1～3图
 ax1 = fig.add_subplot(2, 2, 1)
 ax2 = fig.add_subplot(2, 2, 2)
 ax3 = fig.add_subplot(2, 2, 3)
@@ -74,7 +74,7 @@ plot(x, y, linestyle, linewidth, color, marker, markersize, markeredgecolor, mar
 - markeredgecolor: 点的边框颜色  
 - markerfacecolor: 点的填充颜色  
 - markeredgewidth: 点的边框宽度  
-- label: 折线图标签  
+- label: 折线图标签(用于标签)  
 - alpha: 折线图透明度  
 
 还有绘制其他形状图形的常用函数  
@@ -115,7 +115,63 @@ plot(x, y, linestyle, linewidth, color, marker, markersize, markeredgecolor, mar
 > 特殊属性 drawstyle='steps-post'绘制梯形图形
 
 ### 刻度、标签和图例
+- **设置标题、轴标签、刻度和刻度标签**  
+  设置标题使用`set_title`方法
+  ```python
+  fig = plt.figure()
+  ax = fig.add_subplot(1, 1, 1)
+  ax.set_title('My first matplotlib plot')
+  ```
+  使用`xlim`函数不加参数返回当前x轴范围，加上参数后可以设置x轴范围
+  ```python
+  plt.xlim([0,10]) # 设置x轴范围从0到10
+  ```
+  使用`set_xticks`和`set_xticklabels`分别设置x轴刻度和标签(指出要显示的刻度，并在下面写个标签，可以为数据也可以为字符串)
+  > 对于y轴同理，将x换成y即可
+
+  还可以使用`set`方法批量设置绘图属性
+  ```python
+  props = {
+      'title': 'My first matplotlib plot',
+      'xlabel': 'Stages'
+  }
+  ax.set(**props)
+  ```
+- **添加图例**
+  ```python
+  plt.plot(np.random.randn(1000).cumsum(), 'k', label = 'one')
+  plt.legend(loc='best')
+  ```
+  `legend`函数显示标签，与之前绘图添加的`label`对应，参数`loc`可以使用'best'会自动将图例放在合适的地方。
 
 
-
-
+- **注释与子图加工**
+  使用`text`方法在图中位置添加注释
+  ```python
+  plt.text(x, y, 'string', family='font', fontsize=n)
+  ```
+  - x y: 分别为注释的位置
+  - 'string': 注释内容
+  - family: 注释字体
+  - fontsize: 字体大小  
+  使用`arrow`函数可以添加箭头，和注释搭配起来很好用
+  ```python
+  matplotlib.pyplot.arrow(x, y, dx, dy, hold=None, **kwargs)
+  ```
+  参数
+  - x, y: 箭头起点做I报
+  - dx, dy: 箭头在xy轴上的长度
+  - width: 箭头宽度，默认0.001
+  - length_includes_head: 头是否包含在长度之中，默认False
+  - head_width: 箭"头"的宽度，默认 3*width
+  - head_length: 箭"头"的长度，默认 1.5*head_width
+  - shape: [‘full’, ‘left’, ‘right’]，箭头形状，默认‘full’  
+  `annotate`方法用于直接添加带箭头的注解
+  ```python
+  Axes.annotate(s, xy, *args, **kwargs)
+  ``
+  - s: 注解文本
+  - xy: (float, float) 注解的点(箭头指向)的坐标
+  - xytext:(float,float) 注释内容的坐标位置
+  - xycoords：被注释点的坐标系属性
+  - color: 设置字体颜色
