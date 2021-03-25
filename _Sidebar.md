@@ -19,3 +19,8 @@
 - [数据载入与存储](https://github.com/Starslayerx/MathModeling/wiki/Pandas#数据载入与存储)
 - [处理缺失值](https://github.com/Starslayerx/MathModeling/wiki/Pandas#处理缺失值)
 - [数据转换](https://github.com/Starslayerx/MathModeling/wiki/Pandas#数据转换)
+
+### [matplotlb](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib)
+- [简单介绍](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D)
+- [颜色、标记和线类型](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E9%A2%9C%E8%89%B2%E6%A0%87%E8%AE%B0%E5%92%8C%E7%BA%BF%E7%B1%BB%E5%9E%8B)
+- [刻度、标签和图例](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E5%88%BB%E5%BA%A6%E6%A0%87%E7%AD%BE%E5%92%8C%E5%9B%BE%E4%BE%8B)
