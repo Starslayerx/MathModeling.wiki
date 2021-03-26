@@ -175,3 +175,27 @@ plot(x, y, linestyle, linewidth, color, marker, markersize, markeredgecolor, mar
   - xytext:(float,float) 注释内容的坐标位置
   - xycoords：被注释点的坐标系属性
   - color: 设置字体颜色
+
+- **添加图像**  
+添加图像需要生成patch(补丁)对象，并使用`ax.add_patch(shp)`将其加入子图中  
+```python
+fig = plt.figure()
+ax = fig.add_subplot(1, 1, 1)
+
+rect = plt.Rectangle((0.2, 0.75), 0.4, 0.25, color='k', alpha=0.3)
+circ = plt.Circle((0.7, 0.2), 0.15, color='b', alpha=0.3)
+pgon = plt.Polygon([[0.15, 0.15], [0.35, 0.4], [0.2, 0.6]], color='g', alpha=0.5)
+
+ax.add_patch(rect)
+ax.add_patch(circ)
+ax.add_patch(pgon)
+```
+![https://github.com/Starslayerx/MathModeling/blob/master/resources/patch.png]()
+
+### 三维绘图
+使用`projection='3d'`来创建一个`Axes3D`对象
+```python
+import matplotlib.pyplot as plt
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d')
+```
