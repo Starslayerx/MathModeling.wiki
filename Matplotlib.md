@@ -190,7 +190,7 @@ ax.add_patch(rect)
 ax.add_patch(circ)
 ax.add_patch(pgon)
 ```
-![https://github.com/Starslayerx/MathModeling/blob/master/resources/patch.png]()
+![figure](https://github.com/Starslayerx/MathModeling/blob/master/resources/patch.png)
 
 ### 三维绘图
 使用`projection='3d'`来创建一个`Axes3D`对象
