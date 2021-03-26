@@ -286,18 +286,28 @@ ax = fig.add_subplot(111, projection='3d')
   ax.set_xlabel('x')
   ax.set_ylabel('y')
   ax.set_zlabel('z')
+  plt.show()
   ```
   ![3d_countour](https://github.com/Starslayerx/MathModeling/blob/master/resources/3d_contour.png)  
   若视图不直观，可以使用`ax.view_init()`函数修改视角  
-    
-
-
-  - **表面三角测量**  
+  
+- **表面三角测量**  
   使用函数`plot_wireframe`绘制线框图  
   ```python
   fig = plt.figure()
   ax = plt.axes(projection='3d')
   ax.plot_wireframe(X, Y, Z, color='black')
   ax.set_title('wireframe')
+  plt.show()
   ```
   ![wireframe](https://github.com/Starslayerx/MathModeling/blob/master/resources/wireframe.png)
+
+- **表面采样**
+  也可以对我们的三维散点图构成图形的表面进行采样  
+  ```python
+  ax = plt.axes(projection='3d')
+  ax.plot_surface(X, Y, Z, rstride=1, cstride=1,cmap='viridis', edgecolor='none')
+  ax.set_title('surface')
+  plt.show()
+  ```
+  ![surface](https://github.com/Starslayerx/MathModeling/blob/master/resources/surface.png)  
