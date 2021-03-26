@@ -269,7 +269,7 @@ ax = fig.add_subplot(111, projection='3d')
   plt.show()  
   ```
 
-- **三维轮廓图**
+- **三维轮廓图**  
   `coutour3D`函数提供绘制三维轮廓图的方法，第四个参数50表示线的密度，`set_*label`函数为各个轴设置标签
   ```python
     def f(x, y):
@@ -302,7 +302,7 @@ ax = fig.add_subplot(111, projection='3d')
   ```
   ![wireframe](https://github.com/Starslayerx/MathModeling/blob/master/resources/wireframe.png)
 
-- **表面采样**
+- **表面采样**  
   也可以对我们的三维散点图构成图形的表面进行采样  
   ```python
   ax = plt.axes(projection='3d')
