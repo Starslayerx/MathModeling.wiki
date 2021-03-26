@@ -192,6 +192,59 @@ ax.add_patch(pgon)
 ```
 ![figure](https://github.com/Starslayerx/MathModeling/blob/master/resources/patch.png)
 
+### 等高线图
+`plt.contour()`函数可以绘制等高线图，x y z为绘制点,后面为等高线密度  
+`plt.clabel()`用于对等高线加上数值标记，并设置字体大小
+```python
+x = np.arange(-2.0,2.0,0.01)
+y = np.arange(-2.0,2.0,0.01)
+X,Y = np.meshgrid(x,y)
+def f(x,y):
+    return (1-y**5+x**5)*np.exp(-x**2-y**2)
+
+C = plt.contour(X,Y,f(X,Y),8)
+plt.clabel(C,inline=1,fontsize=10)
+plt.show()
+```
+![contour_origional](https://github.com/Starslayerx/MathModeling/blob/master/resources/contour.png)  
+此外，还可以通过`contour`函数的参数，给图片自定义颜色`color='black'`，或使用颜色库中的渐变色`cmap=plt.cm.hot`  
+使用这两个参数后的图片:  
+![contour_black](https://github.com/Starslayerx/MathModeling/blob/master/resources/contour_b.png)
+![contour_cmap](https://github.com/Starslayerx/MathModeling/blob/master/resources/contour_cmap.png)  
+最后，我们还可以使用函数`plt.colorbar()`给图片添加颜色值
+```python
+x = np.arange(-2.0,2.0,0.01)
+y = np.arange(-2.0,2.0,0.01)
+X,Y = np.meshgrid(x,y)
+def f(x,y):
+    return (1-y**5+x**5)*np.exp(-x**2-y**2)
+
+C = plt.contour(X,Y,f(X,Y), 10)
+plt.clabel(C,inline=1,fontsize=10)
+plt.colorbar()    # 显示颜色值
+plt.show()
+```  
+![contour_toolbar](https://github.com/Starslayerx/MathModeling/blob/master/resources/contour_bars.png)    
+
+### 极区图
+极区图呈放射延伸状，每块会占一定的角度。其**半径**大小表示它代表的某一类数据的大小。其**角度**大小表示它所占总类别的比例。
+```python
+plt.bar(角度, 半径, width=宽度, bottom= , color=颜色)
+```
+例如下面的例子
+```python
+theta = np.arange(0.,2*np.pi,2*np.pi/8)
+radii = np.array([4,7,5,3,1,5,6,7])
+plt.axes([0.025,0.025,0.95,0.95],polar=True)
+colors = np.array(['#4bb2c5','#c5b47f','#EAA228','#579575','#839557','#958c12','#953579','#4b5de4'])
+bars = plt.bar(theta,radii,width=(2*np.pi/8),bottom=0.0,color=colors)
+plt.show()
+```
+![bar](https://github.com/Starslayerx/MathModeling/blob/master/resources/bar.png)
+
+
+
+
 ### 三维绘图
 使用`projection='3d'`来创建一个`Axes3D`对象
 ```python
