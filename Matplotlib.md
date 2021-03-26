@@ -264,7 +264,40 @@ ax = fig.add_subplot(111, projection='3d')
   zdata = 15 * np.random.random(100)
   xdata = np.sin(zdata) + 0.1 * np.random.randn(100)
   ydata = np.cos(zdata) + 0.1 * np.random.randn(100)
-  ax.scatter3D(xdata, ydata, zdata, c=zdata, cmap='Greens'); # c为颜色深度渐变方向
+  ax.scatter3D(xdata, ydata, zdata, c=zdata, cmap='Greens') # c为颜色深度渐变方向
 
   plt.show()  
   ```
+
+- **三维轮廓图**
+  `coutour3D`函数提供绘制三维轮廓图的方法，第四个参数50表示线的密度，`set_*label`函数为各个轴设置标签
+  ```python
+    def f(x, y):
+      return np.sin(np.sqrt(x ** 2 + y ** 2))
+  x = np.linspace(-6, 6, 30)
+  y = np.linspace(-6, 6, 30)
+  X, Y = np.meshgrid(x, y)
+  Z = f(X, Y)
+
+  fig = plt.figure()
+  ax = plt.axes(projection='3d')
+  
+  ax.contour3D(X, Y, Z, 50, cmap='binary')
+  ax.set_xlabel('x')
+  ax.set_ylabel('y')
+  ax.set_zlabel('z')
+  ```
+  ![3d_countour](https://github.com/Starslayerx/MathModeling/blob/master/resources/3d_contour.png)  
+  若视图不直观，可以使用`ax.view_init()`函数修改视角  
+    
+
+
+  - **表面三角测量**  
+  使用函数`plot_wireframe`绘制线框图  
+  ```python
+  fig = plt.figure()
+  ax = plt.axes(projection='3d')
+  ax.plot_wireframe(X, Y, Z, color='black')
+  ax.set_title('wireframe')
+  ```
+  ![wireframe](https://github.com/Starslayerx/MathModeling/blob/master/resources/wireframe.png)
