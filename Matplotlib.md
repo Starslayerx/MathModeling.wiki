@@ -230,13 +230,14 @@ plt.style.use('seaborn-whitegrid')
 ### 饼状图
 ```python
 data = [0.4,0.3,0.1,0.2]
-labels = ['Music','Dance','Program','Math']
-explode = [0, 0.2, 0, 0]  # 用于突出圆饼图指定的一块数据，这里突出‘Dance’这部分
+labels = ['Music','Dance','Programming','Math']
+explode = [0, 0.2, 0, 0]  # 用于突出圆饼图指定的一块数据，这里突出‘舞蹈’这部分
 colors=['#9999ff','#ff9999','#7777aa','#2442aa','#dd5555'] # 可自定义颜色
 
 plt.axes(aspect='equal')
 
-plt.pie(x=data,
+ax = plt.subplot(1,1,1)
+ax.pie(x=data,
         labels=labels,
         explode=explode,
         colors=colors,
@@ -247,9 +248,16 @@ plt.pie(x=data,
         wedgeprops = {'linewidth': 2, 'edgecolor':'pink'}, # 圆内外便捷的属性
         textprops = {'fontsize':19 ,'color':'k'}, # 饼图文本属性
         center = (0.2,0.2)) # 饼图中心点位置
-plt.title('pie')
+
+plt.text(0.9, 2.5, 'pie',
+         horizontalalignment='center',
+         fontsize=25,
+         transform = ax2.transAxes)    # 替代标题，使用title会遮挡
+
+plt.savefig('pie', bbox_inches='tight') # 防止保存图片不完整
 plt.show()
 ```
+![pie](https://github.com/Starslayerx/MathModeling/blob/master/resources/pie.png)
 
 
 ### 散点图
