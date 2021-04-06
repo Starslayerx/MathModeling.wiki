@@ -192,6 +192,87 @@ ax.add_patch(pgon)
 ```
 ![figure](https://github.com/Starslayerx/MathModeling/blob/master/resources/patch.png)
 
+### 合并子图
+```python
+x = np.linspace(0, 2 * np.pi, 200)
+y1 = np.sin(x)
+y2 = np.cos(x)
+y3 = np.sin(x*x)
+y4 = x*np.sin(x)
+
+ax1 = plt.subplot(2, 3, 1)
+ax1.plot(x, y1, 'r', label = '$sin(x)$')
+plt.legend(loc = 1) # 调整图例位置，1代表右上角
+
+ax2 = plt.subplot(2, 3, 2)
+ax2.plot(x, y2, 'b--', label = '$cos(x)$')
+plt.legend()
+
+ax3 = plt.subplot(2, 3, (3, 6)) # 3,6窗口合并
+ax3.plot(x, y3, 'k--', label = '$sin(x^2)$')
+plt.legend()
+
+ax4 = plt.subplot(2, 3, (4, 5)) # 4,5窗口合并
+ax4.plot(x, y4, 'k--', label = '$xsin(x)$')
+plt.legend()
+
+plt.show()
+```
+![combine](https://github.com/Starslayerx/MathModeling/blob/master/resources/combine.png)
+
+### 绘图风格
+```python
+plt.style.use('seaborn-whitegrid')
+```
+更多风格可参考:[Style sheets reference](https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html)
+
+
+### 饼状图
+```python
+data = [0.4,0.3,0.1,0.2]
+labels = ['Music','Dance','Program','Math']
+explode = [0, 0.2, 0, 0]  # 用于突出圆饼图指定的一块数据，这里突出‘Dance’这部分
+colors=['#9999ff','#ff9999','#7777aa','#2442aa','#dd5555'] # 可自定义颜色
+
+plt.axes(aspect='equal')
+
+plt.pie(x=data,
+        labels=labels,
+        explode=explode,
+        colors=colors,
+        autopct='%.1f%%', # 自动添加百分比显示
+        pctdistance=0.6,  # 百分比标签与圆心距离
+        labeldistance = 1.1, # 每块扇形标签与圆心距离
+        radius = 2, # 圆的半径
+        wedgeprops = {'linewidth': 2, 'edgecolor':'pink'}, # 圆内外便捷的属性
+        textprops = {'fontsize':19 ,'color':'k'}, # 饼图文本属性
+        center = (0.2,0.2)) # 饼图中心点位置
+plt.title('pie')
+plt.show()
+```
+
+
+### 散点图
+```python
+x = np.arange(8)
+y = np.array([27.0, 26.8, 26.5, 26.3, 26.1, 25.7, 25.3, 24.8])
+plt.scatter(x, y)
+plt.show()
+```
+![scatter](https://github.com/Starslayerx/MathModeling/blob/master/resources/scatter.png)
+
+### 向量图
+```python
+x = np.linspace(0, 15, 11)
+y = np.linspace(0, 10, 12)
+x, y = np.meshgrid(x, y)
+v1 = y * np.cos(x)
+v2 = y * np.sin(x)
+plt.quiver(x, y, v1, v2)
+plt.show()
+```
+![quiver](https://github.com/Starslayerx/MathModeling/blob/master/resources/quiver.png)
+
 ### 等高线图
 `plt.contour()`函数可以绘制等高线图，x y z为绘制点,后面为等高线密度  
 `plt.clabel()`用于对等高线加上数值标记，并设置字体大小
