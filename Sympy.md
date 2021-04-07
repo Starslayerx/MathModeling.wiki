@@ -302,3 +302,31 @@ f=x**2+1+2*x
 ff=sympy.factor(f)
 print(ff)
 ```
+
+### 符号函数绘图
+1. 二维曲线画图  
+   使用`sympy.plot()`函数绘图:  `plot(表达式, 变量取值范围, 属性 = 属性值)`
+   ```python
+   x = sympy.symbols('x')
+   sympy.plot(sympy.sin(x), (x, -2*sympy.pi, 2*sympy.pi))
+   ```
+   ![sinx](https://github.com/Starslayerx/MathModeling/blob/master/resources/sinx.png)  
+   若要在同一个图上绘制多个图像使用这种格式:  
+   `plot(表达式1, 表达式2, 变量取值范围, 属性 = 属性值)`  
+   或者  
+   `plot((表达式1, 变量取值范围1), (表达式2, 变量取值范围2))`  
+
+2. 三维曲面绘图  
+   绘制曲面图形 ![img](https://github.com/Starslayerx/MathModeling/blob/master/resources/Screenshot%202021-04-07%2011.14.20.png)  
+   ```python
+   sympy.plotting.plot3d(sympy.sin(sympy.sqrt(x**2+y**2)), (x, -10, 10), (y, -10, 10), xlabel = '$x$', ylabel = '$y$')
+   ```
+   ![sqrt](https://github.com/Starslayerx/MathModeling/blob/master/resources/sqrtxandy.png)
+
+3. 绘制隐函数  
+   绘制隐函数: 
+   ![poly](https://github.com/Starslayerx/MathModeling/blob/master/resources/polyx.png)  
+   ```python
+   sympy.plot_implicit(sympy.Eq((x - 1) ** 2 + (y -2 ) ** 3, 4), (x, -6, 6), (y, -2, 4), xlabel = '$x$', ylabel = '$y$')
+   ```
+   ![yinhanshu](https://github.com/Starslayerx/MathModeling/blob/master/resources/yinhanshu.png)
