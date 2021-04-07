@@ -29,7 +29,7 @@ print("{}, {}, {}".format(sympy.pi, sympy.pi.evalf(3), sympy.pi.n(5)))
 > pi, 3.14, 3.1416
 
 
-### 高度数学
+### 高等数学
 ####  1、表达式与表达式求值：
 
 ```python
