@@ -32,3 +32,9 @@
 - [等高线](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E7%AD%89%E9%AB%98%E7%BA%BF%E5%9B%BE)
 - [极区图](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E6%9E%81%E5%8C%BA%E5%9B%BE)
 - [三维绘图](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E4%B8%89%E7%BB%B4%E7%BB%98%E5%9B%BE)
+
+### [Sympy](https://github.com/Starslayerx/MathModeling/wiki/Sympy)
+- [符号变量](https://github.com/Starslayerx/MathModeling/wiki/Sympy#定义符号变量)
+- [获取浮点值](https://github.com/Starslayerx/MathModeling/wiki/Sympy#获取任意精度的浮点值)
+- [高等数学](https://github.com/Starslayerx/MathModeling/wiki/Sympy#高等数学)
+- [函数绘图](https://github.com/Starslayerx/MathModeling/wiki/Sympy#符号函数绘图)
