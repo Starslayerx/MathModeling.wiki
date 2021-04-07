@@ -11,7 +11,7 @@ Sympy基础模块:
 import sympy
 ```
 
-#### 定义符号变量
+### 定义符号变量
 ```python
 # 单个值
 a = sympy.Symbol('a')
@@ -21,7 +21,7 @@ y, z = sympy.symbols('y z') # 也可以这样 y, z = sympt.symbols('y, z')
 x1, x2, x3, x4 = sympy.symbols('x1:5')
 ```
 
-#### 获取任意精度的浮点值
+### 获取任意精度的浮点值
 使用`sympy.n()`或`sympy.evalf()`函数可以取浮点数任意精度近似值  
 ```python
 print("{}, {}, {}".format(sympy.pi, sympy.pi.evalf(3), sympy.pi.n(5)))
@@ -29,7 +29,7 @@ print("{}, {}, {}".format(sympy.pi, sympy.pi.evalf(3), sympy.pi.n(5)))
 > pi, 3.14, 3.1416
 
 
-
+### 高度数学
 ####  1、表达式与表达式求值：
 
 ```python
