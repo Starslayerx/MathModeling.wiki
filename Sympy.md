@@ -1,10 +1,36 @@
 # Sympy
 
-SymPy 是用于符号数学的 Python 库。 它旨在成为功能齐全的计算机代数系统。 SymPy 包括从基本符号算术到微积分，代数，离散数学和量子物理学的功能。 它可以在 LaTeX 中显示结果。
+SymPy 是用于符号数学的 Python 库。 它旨在成为功能齐全的计算机代数系统。 SymPy 包括从基本符号算术到微积分，代数，离散数学和量子物理学的功能。 它可以在 LaTeX 中显示结果。  
+Sympy基础模块:  
+1. 微积分模块(sympy.integrals)
+2. 离散数学模块(sympy.discrete)
+3. 方程求解模块(sympy.slovers)
+4. 矩阵模块(sympy.matrices)
+5. 物理学模块(sympy.physcis)
+6. 统计学模块(sympy.stats)
 
 ```python
-pip install sympy
+import sympy
 ```
+
+#### 定义符号变量
+```python
+# 单个值
+a = sympy.Symbol('a')
+# 定义多个值
+x = sympy.symbols('x')
+y, z = sympy.symbols('y z') # 也可以这样 y, z = sympt.symbols('y, z')
+x1, x2, x3, x4 = sympy.symbols('x1:5')
+```
+
+#### 获取任意精度的浮点值
+使用`sympy.n()`或`sympy.evalf()`函数可以取浮点数任意精度近似值  
+```python
+print("{}, {}, {}".format(sympy.pi, sympy.pi.evalf(3), sympy.pi.n(5)))
+```
+> pi, 3.14, 3.1416
+
+
 
 ####  1、表达式与表达式求值：
 
