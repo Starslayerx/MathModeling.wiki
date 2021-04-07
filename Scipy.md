@@ -1,0 +1,93 @@
+![scipy](https://www.scipy.org/_static/logo.png)  
+该篇介绍建模常用算法，主要使用sicpy  
+### 线性规划
+```python
+from scipy import optimize
+```
+
+使用sicpy.optimize模块的`linprog`函数可以求解线性规划问题，该函数中规划的标准型如下:  
+![linprog](https://github.com/Starslayerx/MathModeling/blob/master/resources/linprog.png)
+
+```python
+rse = scipy.optimize.linprog(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None, bounds=None, method='simplex', callback=None, options=None)
+```
+
+参数:  
+- c: 目标向量(目标函数系数)
+- A_ub, b_ub: 不等号约束(默认为<=，可以取符号得到>=号)
+- A_eq, b_eq: 等号约束
+- bounds: 决策向量是上下界的n个元素组成的数组
+- method: 求解器的类型，如单纯形法(更多请查看[官方文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html))  
+- callback: 调用回调函数，基本不使用也不懂
+
+返回值:  
+- res.x: 最优解(不等式未知数的解)
+- res.fun: 目标函数最优值(要求的最值)
+
+********************
+
+也可以使用`cvxopt.slovers`模块求解线性规划问题
+```python
+import numpy as np # 必要
+from cvxopt import materix, slovers
+```
+该线性规划模型标准型:   
+![cvxopt](https://github.com/Starslayerx/MathModeling/blob/master/resources/cvxopt.png)  
+使用方法类似:
+```python
+c = materix([]) # 目标向量
+A = materix([])
+b = materix([]) # 不等号约束
+
+# Aqe, beq等号约束，同理
+
+sol = solvers.lp(c, A, b, Aeq, beq)
+```
+- 参数要用materix类型
+- `sol['x']` 为最优解
+- `sol['primal objective']` 为最优值
+
+****************************
+cvxpyt是一个用于凸优化的模块，凸优化为优化的一种类型，包括线性规划(LP)，二次规划(Quadratic Program)， 二次约束的二次规划(Quadratically Contrained Quaratic Program)，半正定规划(SDP, Semidefinite Program)等，关于凸优化具体可以看[这篇博客](https://zhuanlan.zhihu.com/p/85408804)，这是[cvxpy官网](https://www.cvxpy.org/index.html)  
+使用cvxpy求解凸优化问题  
+```python
+import cvxpy as cp
+```
+在CVXPY中变量有标量(只有数值大小)，向量，矩阵，也有常量(Parameter)  
+用例:  
+```python
+# Create two scalar optimization variables.
+# 定义两个标量
+x = cp.Variable()
+y = cp.Variable()
+
+# Create two constraints.
+# 创建一个约束式
+constraints = [x + y == 1,
+               x - y >= 1]
+
+# Form objective.
+# 生成目标函数
+obj = cp.Minimize((x - y)**2)
+
+# Form and solve problem.
+# 生成规划问题
+prob = cp.Problem(obj, constraints)
+
+# Returns the optimal value.
+# 返回最优解
+prob.solve() 
+
+print("status:", prob.status)
+print("optimal value:", prob.value)
+print("optimal var:", x.value, y.value)
+```
+- prob.status 为求解状态    
+  *optimal*: 问题被成功解决    
+  *infeasible*：问题无解    
+  *unbounded*：无边界    
+  *optimal_inaccurate*：解不精确
+  > 如果CVXPY求解器求解完全失败，CVXPY将会抛出一个SolverError异常，如果这发生，你应该使用[其他cvxpy求解器](https://www.cvxpy.org/tutorial/advanced/index.html?highlight=solvers#choosing-a-solver)
+  
+- prob.value 为目标函数最优值
+- x.value, y.value 为最优解
