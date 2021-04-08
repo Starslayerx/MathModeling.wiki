@@ -91,3 +91,31 @@ print("optimal var:", x.value, y.value)
   
 - prob.value 为目标函数最优值
 - x.value, y.value 为最优解
+
+### 灵敏度分析
+说人话就是很多情况下x的系数是会变的，要分析这些变化对最优解的影响  
+
+```python
+# 就是那个牛奶生产问题
+c = [-72, -64]
+A = [[1, 1], [12, 8]]
+b = [[50], [480]]
+bound = ((0, 100/3.0), (0, None))
+res = optimize.linprog(c, A, b, None, None, bound, method='simplex', options={"disp": True})
+print(res)
+```
+输出
+```
+Optimization terminated successfully.
+Current function value: -3360.000000
+Iterations: 4
+     con: array([], dtype=float64)
+     fun: -3360.0
+ message: 'Optimization terminated successfully.'
+     nit: 4
+   slack: array([0., 0.])
+  status: 0
+ success: True
+       x: array([20., 30.])
+```
+其中，slack为两个0，说明约束条件为紧约束，即最优解的约束达到了边界，所以当约束边界变大时，最优解会更小(相反更大)
