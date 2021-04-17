@@ -32,6 +32,11 @@ import networkx as nx
   list(G.edges())
   ```
 
+- 节点的相邻节点  
+  ```python
+  [n for n in G.neighbors(node)]
+  ```
+
 ### 添加边和节点
 - 添加节点
   ```python
@@ -68,7 +73,47 @@ import networkx as nx
   nx.draw_circular(G, node_color='b', node_size=2000, with_labels=True)
   ```
 
-- 普通绘图
+- 以位置字典作为第二个参数排列绘图
   ```python
-  nx.draw()
+  nx.draw(G, positions, node_shape='s', node_size=2500, with_labels=True)
   ```
+
+- 给边添加标签
+  ```python
+  nx.draw_networkx_edge_labels(G, positions, edge_labels=drive_times)
+  ```
+
+### 生成图
+- 随机图  
+  当图的节点联通率为`p > p*=(ln n)/n`时，图很有可能为连通的，在p*位置，图的连通率会发生突变
+
+- 构造完全图(每两个节点之间相互相连)  
+  ```python
+  def all_pairs(nodes):
+    for i, u in enumerate(nodes):
+        for j, v in enumerate(nodes):
+            if i>j:
+                yield u,v
+                
+  def make_complete_graph(n):
+    G = nx.Graph()
+    nodes = range(n)
+    G.add_nodes_from(nodes)
+    G.add_edges_from(all_pairs(nodes))
+    return G
+  ```
+
+- 连通图(没两个节点都有路径相连)  
+  该函数接受一个图和一个起始节点start，从起始节点开始，返回可以到达的节点集
+  ```python
+  def reachable_nodes(G, start):
+    seen = set()
+    stack = [start]
+    while stack:
+        node = stack.pop()
+        if node not in seen:
+            seen.add(node)
+            stack.extend(G.neighbots(node))
+    return seen
+  ```
+  
