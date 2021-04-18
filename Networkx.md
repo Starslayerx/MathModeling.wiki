@@ -83,6 +83,9 @@ import networkx as nx
   nx.draw_networkx_edge_labels(G, positions, edge_labels=drive_times)
   ```
 
+- 绘图样式  
+  绘图函数有pos参数，可以使用字典自行规定每个节点的坐标，或者使用预制的[layout](https://networkx.org/documentation/latest/reference/drawing.html?highlight=layout#module-networkx.drawing.layout)  
+
 ### 生成图
 - 随机图  
   当图的节点联通率为`p > p*=(ln n)/n`时，图很有可能为连通的，在p*位置，图的连通率会发生突变
