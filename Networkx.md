@@ -103,7 +103,7 @@ import networkx as nx
     return G
   ```
 
-- 连通图(没两个节点都有路径相连)  
+- 连通图(每两个节点都有路径相连)  
   该函数接受一个图和一个起始节点start，从起始节点开始，返回可以到达的节点集
   ```python
   def reachable_nodes(G, start):
@@ -113,7 +113,43 @@ import networkx as nx
         node = stack.pop()
         if node not in seen:
             seen.add(node)
-            stack.extend(G.neighbots(node))
+            stack.extend(G.neighbors(node))
     return seen
   ```
+  该函数判断图G是否连通
+  ```python
+  def is_connected(G):
+    start = next(iter(G))
+    reachable = reachable_nodes(G, start)
+    return len(reachable) == len(G)
+  ```
   
+### 生成ER图
+ER图有两个特点，n为节点数目，p为两个节点间存在一条边的概率  
+- 下面的生成器枚举了所有的边，并选择哪些便应该添加到图中
+  ```python
+   def flip(p):
+       return np.random.random() < p; # 返回0-1随机分布数字
+
+   def random_pairs(nodes, p):
+       for edge in all_pairs(nodes):
+           if flip(p):
+               yield edge
+  ```
+- 生成并返回ER图  
+  ```python
+  def make_random_graph(n, p):
+      G = nx.Graph()
+      nodes = range(n)
+      G.add_nodes_from(nodes)
+      G.add_edges_from(random_pairs(nodes, p))
+      return G
+  ```
+
+- 多次跌代计算图的连通率
+  ```python
+  def prob_connected(n, p, iters=100):
+      tf = [is_connected(make_random_graph(n, p))
+            for i in range(iters)]
+      return np.mean(tf)
+  ```
