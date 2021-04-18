@@ -9,18 +9,26 @@ import networkx as nx
 ### 建图
 -   无向图
     ```python
-    G=nx.Graph()
+    G = nx.Graph()
+    G = nx.Graph(A) # 使用邻接矩阵A创建图G
     ```
 
 -   有向图
     ```python
-    D=nx.DiGraph()
+    D = nx.DiGraph()
+    D = nx.DiGraph(A) # 使用邻接矩阵A创建图D
     ```
 
--   可重复边的
+-   可重复边的的无向图
     ```python
-    M=nx.MultiGraph()
+    M = nx.MultiGraph()
     ```
+
+- 可重复边的有向图
+  ```python
+  M = MultiDigraph()
+  ```
+
 
 ### 属性
 - 图的节点
@@ -44,7 +52,7 @@ import networkx as nx
   G.add_node('Alice')
   ```
 
-- 添加多个节点
+- 通过字典或列表，添加多个节点
   ```python
   positions = dict(Albang = (-74, 43),
                    Boston = (-71, 42),
@@ -60,8 +68,9 @@ import networkx as nx
   G.add_edge('Alice', 'Bob')
   ```
 
-- 通过字典添加边
+- 通过字典或列表，添加多条边
   ```python
+  
   drive_times  = {('Albany', 'Boston'): 3,
                   ('Albany', 'NYC'): 4,
                   ('Boston', 'NYC'): 4,
@@ -89,7 +98,12 @@ import networkx as nx
   绘图函数有pos参数，可以使用字典自行规定每个节点的坐标，或者使用预制的[layout](https://networkx.org/documentation/latest/reference/drawing.html?highlight=layout#module-networkx.drawing.layout)  
 
 
-### 图的类型
+### 图的概念
+| 术语 | 概念 |
+| :-: | :-: |
+| 连通图 | 任意两个点都是连通的 |
+| 完全图 | 任意两个点都相邻 |
+
 #### 连通图
 - 随机图  
   当图的节点联通率为`p > p*=(ln n)/n`时，图很有可能为连通的，在p*位置，图的连通率会发生突变
@@ -162,3 +176,41 @@ ER图有两个特点，n为节点数目，p为两个节点间存在一条边的�
   ```
   
 ### 算法
+#### 最短路径
+1. 求两个节点之间的最短路径
+  ```python
+  nx.shortest_path(G, source=None, target=None, weight=None, method='dijkstra')
+  ```
+  - weight: (weight/distance/cost)
+  - method: 采用算法(‘dijkstra’, ‘bellman-ford’)
+  > 返回值：最短路径节点组成的列表或字典  
+  > - 如果只传入source开始节点，返回由目标节点为key的最短路径集合(只传入target目标节点同理)  
+  > - 如果两个节点都没传入，则返回一个*嵌套字典*{开始节点:{结束节点:[路径]}}  
+
+2. 求两个节点之间的全部最短路径
+  ```python
+  nx.all_shortest_paths(G, source, target, weight=None, method='dijkstra')
+  ```
+  > 返回值：返回一个含有所有最短路径的生成器  
+  > - 使用方法: print( p for p in nx.all_shortest_paths(G, source, target, weight=None, method='dijkstra') )  
+
+3. 计算最短路径长度
+  ```python
+   nx.shortest_path_length(G, source=None, target=None, weight=None, method='dijkstra')
+  ```
+  > 返回值：
+  > - 若只指定了source和target中的一个，则返回字典类型(同上)  
+  > - 若两个值都未指定，则返回一个迭代器(source, dictionary)
+  > - 使用方法: p = dict( nx.shortest_path_length(G, source=None, target=None, weight='weight', method='dijkstra') )
+
+4. 平均最短路径长度
+  ```python
+  nx.average_shortest_path_length(G, weight=None, method=None)
+  ```
+  ![average_shortest_path](https://github.com/Starslayerx/MathModeling/blob/master/resources/average_shortest_path.png)
+
+5. 判断两节点之间是否存在通路
+  ```pythob
+  nx.has_path(G, source, target)
+  ```
+  > 返回布尔值
