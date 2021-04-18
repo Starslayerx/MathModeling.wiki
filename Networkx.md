@@ -7,7 +7,6 @@ import networkx as nx
 ```
 
 ### 建图
-
 -   无向图
     ```python
     G=nx.Graph()
@@ -22,6 +21,7 @@ import networkx as nx
     ```python
     M=nx.MultiGraph()
     ```
+
 ### 属性
 - 图的节点
   ```python
@@ -37,18 +37,14 @@ import networkx as nx
   [n for n in G.neighbors(node)]
   ```
 
-### 添加边和节点
+
+### 节点
 - 添加节点
   ```python
   G.add_node('Alice')
   ```
 
-- 添加边
-  ```python
-  G.add_edge('Alice', 'Bob')
-  ```
-
-- 通过字典添加节点
+- 添加多个节点
   ```python
   positions = dict(Albang = (-74, 43),
                    Boston = (-71, 42),
@@ -56,6 +52,12 @@ import networkx as nx
                    Philly = (-75, 40))
   G = nx.Graph()
   G.add_nodes_from(positions)
+  ```
+
+### 边
+- 添加边
+  ```python
+  G.add_edge('Alice', 'Bob')
   ```
 
 - 通过字典添加边
@@ -67,7 +69,7 @@ import networkx as nx
   G.add_edges_from(drive_times)
   ```
 
-### 绘图功能
+### 绘图
 - 将节点排列成一个圆圈，并将他们与边连接起来
   ```python
   nx.draw_circular(G, node_color='b', node_size=2000, with_labels=True)
@@ -86,7 +88,9 @@ import networkx as nx
 - 绘图样式  
   绘图函数有pos参数，可以使用字典自行规定每个节点的坐标，或者使用预制的[layout](https://networkx.org/documentation/latest/reference/drawing.html?highlight=layout#module-networkx.drawing.layout)  
 
-### 生成图
+
+### 图的类型
+#### 连通图
 - 随机图  
   当图的节点联通率为`p > p*=(ln n)/n`时，图很有可能为连通的，在p*位置，图的连通率会发生突变
 
@@ -126,8 +130,8 @@ import networkx as nx
     reachable = reachable_nodes(G, start)
     return len(reachable) == len(G)
   ```
-  
-### 生成ER图
+
+#### ER图
 ER图有两个特点，n为节点数目，p为两个节点间存在一条边的概率  
 - 下面的生成器枚举了所有的边，并选择哪些便应该添加到图中
   ```python
@@ -156,3 +160,5 @@ ER图有两个特点，n为节点数目，p为两个节点间存在一条边的�
             for i in range(iters)]
       return np.mean(tf)
   ```
+  
+### 算法
