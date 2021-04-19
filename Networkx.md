@@ -51,6 +51,11 @@ import networkx as nx
   [n for n in G.neighbors(node)]
   ```
 
+- 边的属性  
+  ```python
+  get_edge_attributes(G, name)
+  ```
+  > name: 边属性的名字，例如'weight'权重，'color'颜色
 
 ### 节点
 - 添加节点
