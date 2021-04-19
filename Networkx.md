@@ -29,6 +29,12 @@ import networkx as nx
   M = MultiDigraph()
   ```
 
+- 创建完全图  
+  ```python
+  nx.complete_graph(n, create_using=None)
+  ```
+  > n: 如果n为一个数，节点为0~(n-1)，或者使用元祖指定节点  
+  > create_using: 图的类型，例如无向图和有向图  
 
 ### 属性
 - 图的节点
@@ -79,31 +85,101 @@ import networkx as nx
   ```
 
 ### 绘图
-- 将节点排列成一个圆圈，并将他们与边连接起来
+这里是[官网绘图文档](https://networkx.org/documentation/stable/reference/drawing.html)  
+- 基础绘图
   ```python
+  nx.draw(G, pos=None, ax=None, **kwds)
+  ```
+  > - pos: key为node,value为元祖坐标的字典 或 预定的布局  
+  > - ax: 可在某个轴上绘制该图(matplotlib)
+  > 还可以使用with_labels等参数  
+
+- 详细绘图
+  ```python
+  nx.draw_networkx(G, pos=None, arrows=True, with_labels=True, **kwds)
+  ```
+  > arrows: 对于有向图是否画箭头
+  > arrowstyle: 箭头样式，默认’-|>’.详见[matplotlib.patches.ArrowStyle](https://matplotlib.org/stable/api/_as_gen/matplotlib.patches.ArrowStyle.html)  
+  > arrowsize: 箭头大小，默认10.  
+  > with_labels: 是否显示节点标签  
+  > ax: 在matplotlib的某个axes对象上绘图  
+  > nodelist: 只画出指定的几个节点  
+  > edgelist: 只画出指定的几条边  
+  > node_size: 节点大小，默认300  
+  > node_color: 节点颜色，默认’#1f78b4’  
+  > node_shape: 节点形状，默认'o'，可选'so^>v<dph8’  
+  > alpha: 节点透明度   
+  > cmap: Matplotlib colormap, optional (default=None)  
+  > edge_color: 边的颜色  
+  > style: 边的样式，默认’solid’,可选(solid|dashed|dotted,dashdot)  
+  > font_size: 标签字体大小  
+  > font_color: 字体颜色  
+  > font_weight: 字体宽度  
+  > font_family: 字体样式  
+  > label: 图例标签  
+
+- 只绘制节点
+  ```python
+  nx.draw_networkx_nodes(G, pos, nodelist=None, node_size=300, node_color='#1f78b4', node_shape='o', alpha=None, cmap=None, vmin=None, vmax=None, ax=None, linewidths=None, edgecolors=None, label=None)
+  ```
+  > 返回值：matplotlib.collections.PathCollection类型的节点  
+
+- 只绘制边
+  ```python
+  draw_networkx_edges(G, pos, edgelist=None, width=1.0, edge_color='k', style='solid', alpha=None, arrowstyle='-|>', arrowsize=10, edge_cmap=None, edge_vmin=None, edge_vmax=None, ax=None, arrows=True, label=None, node_size=300, nodelist=None, node_shape='o', connectionstyle=None, min_source_margin=0, min_target_margin=0)
+  ```
+  > 返回值：matplotlib.collection.LineCollection类型的边  
+
+- 绘制节点标签  
+  ```python
+  draw_networkx_labels(G, pos, labels=None, font_size=12, font_color='k', font_family='sans-serif', font_weight='normal', alpha=None, bbox=None, horizontalalignment='center', verticalalignment='center', ax=None)
+  ```
+  > 返回字典类型
+
+- 绘制边标签  
+  ```python
+  draw_networkx_edge_labels(G, pos, edge_labels=None, label_pos=0.5, font_size=10, font_color='k', font_family='sans-serif', font_weight='normal', alpha=None, bbox=None, horizontalalignment='center', verticalalignment='center', ax=None, rotate=True)
+  ```
+  > - edge_labels: 可以使其等于nx.get_edge_attributes(G, 'weight')将边权重作为标签信息绘制 或者可以使用字典 
+  > 返回字典类型
+
+
+
+- 下面几种绘图方式是直接使用某种类型绘图
+  ```python
+  # 节点在圆环均匀分布绘图
   nx.draw_circular(G, node_color='b', node_size=2000, with_labels=True)
-  ```
+  
+  # Draw the graph G with a Kamada-Kawai force-directed layout.
+  draw_kamada_kawai(G, **kwargs)
 
-- 以位置字典作为第二个参数排列绘图
-  ```python
-  nx.draw(G, positions, node_shape='s', node_size=2500, with_labels=True)
-  ```
+  # Draw a planar networkx graph with planar layout.
+  draw_planar(G, **kwargs)
+  
+  # Draw the graph G with a random layout.
+  draw_random(G, **kwargs)
 
-- 给边添加标签
-  ```python
-  nx.draw_networkx_edge_labels(G, positions, edge_labels=drive_times)
-  ```
+  # Draw the graph G with a spectral 2D layout.
+  draw_spectral(G, **kwargs)
 
-- 绘图样式  
+  # Draw the graph G with a spring layout.
+  draw_spring(G, **kwargs)
+  
+  # Draw networkx graph with shell layout.
+  draw_shell(G, **kwargs)
+  ```
+  
+
+
+- 绘图布局  
   绘图函数有pos参数，可以使用字典自行规定每个节点的坐标，或者使用预制的[layout](https://networkx.org/documentation/latest/reference/drawing.html?highlight=layout#module-networkx.drawing.layout)  
-
+  - circular_layout: 顶点在圆环上均匀分布  
+  - random_layout: 顶点随机分布  
+  - shell_layout: 顶点在同心圆上分布  
+  - spring_layout: 用Fruchterman-Reingold算法排列顶点  
+  - spectral_layout: 根据图的Laplace特征向量排列顶点  
 
 ### 图的概念
-| 术语 | 概念 |
-| :-: | :-: |
-| 连通图 | 任意两个点都是连通的 |
-| 完全图 | 任意两个点都相邻 |
-
 #### 连通图
 - 随机图  
   当图的节点联通率为`p > p*=(ln n)/n`时，图很有可能为连通的，在p*位置，图的连通率会发生突变
