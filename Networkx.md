@@ -399,7 +399,6 @@ nx.draw(G, pos, with_labels=True)
 
 weight = nx.get_edge_attributes(G, 'weight')
 nx.draw_networkx_edge_labels(G, pos, edge_labels=weight)
-plt.savefig('min_tree1')
 plt.show()
 
 # 最小生成树
@@ -407,7 +406,6 @@ T = nx.minimum_spanning_tree(G)
 nx.draw(T, pos = pos, with_labels=True)
 weight2 = nx.get_edge_attributes(T, 'weight')
 nx.draw_networkx_edge_labels(T, pos, edge_labels=weight2)
-plt.savefig('min_tree2')
 plt.show()
 ``` 
 
