@@ -379,6 +379,7 @@ ER图有两个特点，n为节点数目，p为两个节点间存在一条边的�
 nx.minimum_spanning_tree(G, weight='weight', algorithm='kruskal', ignore_nan=False)
 ```
 
+![min_tree1](https://github.com/Starslayerx/MathModeling/blob/master/resources/min_tree1.png)  
 实例代码
 ```python
 G = nx.Graph()
@@ -409,5 +410,4 @@ nx.draw_networkx_edge_labels(T, pos, edge_labels=weight2)
 plt.show()
 ``` 
 
-![min_tree1](https://github.com/Starslayerx/MathModeling/blob/master/resources/min_tree1.png)
 ![min_tree2](https://github.com/Starslayerx/MathModeling/blob/master/resources/min_tree2.png)  
