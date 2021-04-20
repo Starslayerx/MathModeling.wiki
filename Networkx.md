@@ -258,7 +258,7 @@ import networkx as nx
   - spring_layout: 用Fruchterman-Reingold算法排列顶点  
   - spectral_layout: 根据图的Laplace特征向量排列顶点  
 
-### 图的概念
+### 特殊图
 #### 连通图
 - 随机图  
   当图的节点联通率为`p > p*=(ln n)/n`时，图很有可能为连通的，在p*位置，图的连通率会发生突变
