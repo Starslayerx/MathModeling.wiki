@@ -12,6 +12,16 @@
 - [文件读取](https://github.com/Starslayerx/MathModeling/wiki/Numpy#%E6%96%87%E4%BB%B6%E8%AF%BB%E5%8F%96)
 - [矩阵](https://github.com/Starslayerx/MathModeling/wiki/Numpy#矩阵)
 
+### [Networkx](https://github.com/Starslayerx/MathModeling/wiki/Networkx)
+- [矩阵](https://github.com/Starslayerx/MathModeling/wiki/Networkx#图论矩阵)
+- [建图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#建图)
+- [图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#图)
+- [节点](https://github.com/Starslayerx/MathModeling/wiki/Networkx#节点)
+- [边](https://github.com/Starslayerx/MathModeling/wiki/Networkx#边)
+- [绘图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#绘图)
+- [特殊图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#特殊图)
+- [算法](https://github.com/Starslayerx/MathModeling/wiki/Networkx#算法)
+
 
 ### [Pandas](https://github.com/Starslayerx/MathModeling/wiki/Pandas)
 - [Pandas基础数据类型](https://github.com/Starslayerx/MathModeling/wiki/Pandas#pandas%E5%9F%BA%E7%A1%80%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B)
