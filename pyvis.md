@@ -1,4 +1,4 @@
-pyvis为一个基于networkx的交互式可视化库
+[pyvis](https://pyvis.readthedocs.io/en/latest/index.html)为一个基于networkx的交互式可视化库
 
 ### 绘制有重复边的图
 ```python
