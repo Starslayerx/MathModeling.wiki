@@ -14,6 +14,12 @@ import networkx as nx
   邻接矩阵表示了两个节点之间的关系  
   ![neighbor](https://github.com/Starslayerx/MathModeling/blob/master/resources/Neighbor_matrix.jpg)  
 
+- 导出矩阵  
+  ```python
+  nx.to_numpy_matrix(G) # 导出为numpy矩阵
+  nx.to_scipy_sparse_matrix(G) # 导出为稀疏矩阵
+  ```
+
 ### 建图
 -   无向图
     ```python
@@ -44,28 +50,21 @@ import networkx as nx
   > n: 如果n为一个数，节点为0~(n-1)，或者使用元祖指定节点  
   > create_using: 图的类型，例如无向图和有向图  
 
-### 属性
-- 图的节点
+- 添加边
   ```python
-  list(G.nodes())
-  ```
-- 图的边
-  ```python
-  list(G.edges())
+  G.add_edge('Alice', 'Bob')
   ```
 
-- 节点的相邻节点  
+- 通过字典或列表，添加多条边
   ```python
-  [n for n in G.neighbors(node)]
+  
+  drive_times  = {('Albany', 'Boston'): 3,
+                  ('Albany', 'NYC'): 4,
+                  ('Boston', 'NYC'): 4,
+                  ('NYC', 'Philly'): 2}
+  G.add_edges_from(drive_times)
   ```
 
-- 边的属性  
-  ```python
-  get_edge_attributes(G, name)
-  ```
-  > name: 边属性的名字，例如'weight'权重，'color'颜色
-
-### 节点
 - 添加节点
   ```python
   G.add_node('Alice')
@@ -81,21 +80,82 @@ import networkx as nx
   G.add_nodes_from(positions)
   ```
 
-### 边
-- 添加边
+### 图
+- 图的节点
   ```python
-  G.add_edge('Alice', 'Bob')
+  list(G.nodes())
+  ```
+- 图的边
+  ```python
+  list(G.edges())
   ```
 
-- 通过字典或列表，添加多条边
+- 边的权值  
   ```python
-  
-  drive_times  = {('Albany', 'Boston'): 3,
-                  ('Albany', 'NYC'): 4,
-                  ('Boston', 'NYC'): 4,
-                  ('NYC', 'Philly'): 2}
-  G.add_edges_from(drive_times)
+  nx.get_edge_attributes(G, name)
   ```
+  > name: 边属性的名字，例如'weight'权重，'color'颜色
+
+### 节点
+- 节点度数  
+  ```python
+  nx.degree(G, nbunch=None, weight=None)
+  ```
+  > 返回{节点:度数}字典
+
+- 图中的所有节点
+  ```python
+  nx.nodes(G)
+  ```
+  > 使用方法: list(nx.nodes(G))
+
+- 节点数量
+  ```python
+  nx.number_of_nodes(G)
+  ```
+
+- 相邻节点  
+  ```python
+  nx.neighbors(G, n)
+  ```
+  > 使用方法: list(nx.neighbors(G, 2)) 或 [n for n in G.neighbors(node)]
+
+- 不相邻节点
+  ```python
+  nx.non_neighbors(graph, node)
+  ```
+
+- 两个节点相同的节点
+  ```python
+  nx.common_neighbors(G, u, v)
+  ```
+  > 返回 list(nx.common_neighbors(G, 1, 3))
+
+- 节点度数频度视图  
+  ```python
+  nx.degree_histogram(G)
+  ```
+  > 返回从0开始到最大度数列表  
+
+
+### 边
+- 边的视图
+  ```python
+  nx.edges(G, nbunch=None)
+  ```
+  > 返回对应的边的列表，用两个节点表示一条边 [(node_i, node_j)]  
+
+- 边的数量  
+  ```python
+  nx.number_of_edges(G)
+  ```
+
+- 图的密度
+  ```python
+  nx.density(G)
+  ```
+  ![density](https://github.com/Starslayerx/MathModeling/blob/master/resources/density.png)  
+
 
 ### 绘图
 这里是[官网绘图文档](https://networkx.org/documentation/stable/reference/drawing.html)  
