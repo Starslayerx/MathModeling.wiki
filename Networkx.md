@@ -31,6 +31,7 @@ import networkx as nx
     ```python
     D = nx.DiGraph()
     D = nx.DiGraph(A) # 使用邻接矩阵A创建图D
+    D = nx.DiGraph({0: [3], 1: [2], 2: [3], 3: [0, 1]}) # 同时指定方向
     ```
 
 -   可重复边的的无向图
@@ -248,8 +249,6 @@ import networkx as nx
   draw_shell(G, **kwargs)
   ```
   
-
-
 - 绘图布局  
   绘图函数有pos参数，可以使用字典自行规定每个节点的坐标，或者使用预制的[layout](https://networkx.org/documentation/latest/reference/drawing.html?highlight=layout#module-networkx.drawing.layout)  
   - circular_layout: 顶点在圆环上均匀分布  
@@ -411,3 +410,41 @@ plt.show()
 ``` 
 
 ![min_tree2](https://github.com/Starslayerx/MathModeling/blob/master/resources/min_tree2.png)  
+
+
+#### 欧拉图
+| 概念 | 解释 |
+| :-: | :-: |
+| 欧拉通路 | 通过图中每条边且只通过一次，并且经过每一顶点的通路 |
+| 欧拉环游 | 图的环游是指经过图的每条边至少一次的闭途径       | 
+| 欧拉回路 | 通过图中每条边且只通过一次，并且经过每一顶点的回路 |
+| 半欧拉图 | 具有欧拉通路但不具有欧拉回路的无向图称为半欧拉图，有且仅有两个度数为奇数的结点 |
+| 欧拉图 | 具有欧拉回路的图 |
+
+- 欧拉定理  
+  一个非空连通图是欧拉图当且仅当它的每个顶点的度数都是偶数
+  (简单说欧拉通路就是首尾不相接，而欧拉回路要求首尾相接，欧拉回路就是一笔画，有欧拉回路的图就是欧拉图)  
+- 推论  
+  1. 无向连通图 G 是欧拉图，当且仅当 G 不含奇数度结点
+  2. 无向连通图 G 含有欧拉通路，当且仅当 G 有零个或两个奇数度的结点
+  3. 有向连通图 D 是欧拉图，当且仅当该图 D 中每个结点的入度=出度  
+
+
+
+- 判断是否为欧拉图
+  ```python
+  nx.is_eulerian(G)
+  ```
+
+- 欧拉回路
+  ```python
+  nx.eulerian_circuit(G, source=None, keys=False)
+  ```
+  > 返回一个构成欧拉回路的边边组成的迭代器 list(nx.eulerian_circuit(G))
+
+- 欧拉化  
+  将一个无向图转化为欧拉图(就是通过复制产生重复边，使其奇度定点全部为偶度顶点，此外还要使添加的重复边尽量少)
+  ```python
+  nx.eulerize(G)
+  ```
+  > 返回一个可重复边类型的图MultiGraph
