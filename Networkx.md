@@ -299,6 +299,13 @@ import networkx as nx
     return len(reachable) == len(G)
   ```
 
+- 将图以dot格式写入文件
+  ```python
+  nx.write_dot(G, path)
+  ```
+  > nx.write_dot(G,'a.dot')  
+  > !neato -T png a.dot > a.png  
+
 #### ER图
 ER图有两个特点，n为节点数目，p为两个节点间存在一条边的概率  
 - 下面的生成器枚举了所有的边，并选择哪些便应该添加到图中
