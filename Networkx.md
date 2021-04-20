@@ -5,6 +5,14 @@
 ```python
 import networkx as nx
 ```
+### 图论矩阵
+- 关联矩阵  
+  表示了每个节点和每条边之间的关系   
+  ![associated](https://github.com/Starslayerx/MathModeling/blob/master/resources/Associated_matrix.jpg)  
+
+- 邻接矩阵  
+  邻接矩阵表示了两个节点之间的关系  
+  ![neighbor](https://github.com/Starslayerx/MathModeling/blob/master/resources/Neighbor_matrix.jpg)  
 
 ### 建图
 -   无向图
