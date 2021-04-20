@@ -67,7 +67,7 @@ import networkx as nx
 
 - 添加有权边  
   ```python
-  nx..add_weighted_edges_from(ebunch_to_add, weight='weight', **attr)
+  G.add_weighted_edges_from(ebunch_to_add, weight='weight', **attr)
   ```
   > - 传入元祖构成的列表，例如[(0, 1, 3.0), (1, 2, 7.5)]
 
@@ -369,3 +369,47 @@ ER图有两个特点，n为节点数目，p为两个节点间存在一条边的�
   nx.has_path(G, source, target)
   ```
   > 返回布尔值
+
+#### 最小生成树🌳
+最小生成树可以用来解决最短路程类问题，给定地点，要求每个点间可达，求最短路程  
+- kruskal算法  
+  该算法就是将节点间的距离排序，依次选取最短的边，并且保证不构成回路，否则不选择该点，最后得到n-1条边后就的到了最小生成数
+
+```python
+nx.minimum_spanning_tree(G, weight='weight', algorithm='kruskal', ignore_nan=False)
+```
+
+实例代码
+```python
+G = nx.Graph()
+pos= dict(v1 = (10, 20),
+          v2 = (10, 10),
+          v3 = (90, 10),
+          v5 = (90, 20),
+          v4 = (130, 10))
+G.add_nodes_from(pos)
+G.add_weighted_edges_from([('v1', 'v2', 8), 
+                           ('v1', 'v5', 2), 
+                           ('v1', 'v3', 4), 
+                           ('v5', 'v3', 1), 
+                           ('v2', 'v3', 4), 
+                           ('v5', 'v4', 5), 
+                           ('v3', 'v4', 2)])
+nx.draw(G, pos, with_labels=True)
+
+weight = nx.get_edge_attributes(G, 'weight')
+nx.draw_networkx_edge_labels(G, pos, edge_labels=weight)
+plt.savefig('min_tree1')
+plt.show()
+
+# 最小生成树
+T = nx.minimum_spanning_tree(G)
+nx.draw(T, pos = pos, with_labels=True)
+weight2 = nx.get_edge_attributes(T, 'weight')
+nx.draw_networkx_edge_labels(T, pos, edge_labels=weight2)
+plt.savefig('min_tree2')
+plt.show()
+``` 
+
+![min_tree1](https://github.com/Starslayerx/MathModeling/blob/master/resources/min_tree1.png)
+![min_tree2](https://github.com/Starslayerx/MathModeling/blob/master/resources/min_tree2.png)  
