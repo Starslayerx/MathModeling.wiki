@@ -65,6 +65,12 @@ import networkx as nx
   G.add_edges_from(drive_times)
   ```
 
+- 添加有权边  
+  ```python
+  nx..add_weighted_edges_from(ebunch_to_add, weight='weight', **attr)
+  ```
+  > - 传入元祖构成的列表，例如[(0, 1, 3.0), (1, 2, 7.5)]
+
 - 添加节点
   ```python
   G.add_node('Alice')
