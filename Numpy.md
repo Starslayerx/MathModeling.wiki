@@ -236,3 +236,20 @@ tofile函数将数组以二进制形式写入文件，fromefile从二进制文�
 这三个函数将数组存储为Numpy专用的格式  
 savez可以存入多个数组
 > savez(file_name, a, b, c, ...)
+
+### 矩阵
+- 生成矩阵对象
+  ```python
+  M = np.mat() # 使用方法类似np.array()
+  np.mat("1,2,3;4,5,6") # 也可以这样
+  ```
+
+- 矩阵与array的区别
+  对于矩阵对象，直接使用 * 就可以进行矩阵乘法，而array要使用np.dot()  
+  
+- 特殊矩阵
+  ```python
+  M.T    # 转置矩阵
+  M.H    # 共厄矩阵
+  M.I    # 逆矩阵
+  ```
