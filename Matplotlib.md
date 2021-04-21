@@ -253,15 +253,15 @@ ax.add_patch(pgon)
     | shrink | 箭头两端收缩的百分比（占总长） |
     | * | [ matplotlib.patches.FancyArrowPatch](https://matplotlib.org/stable/api/_as_gen/matplotlib.patches.FancyArrowPatch.html)中的关键字 |
 
-该函数可以用来给Networkx添加边
+该函数可以用来给Networkx绘制有重复边的图
 ```python
 pos = nx.spring_layout(G)
 nx.draw_networkx_nodes(G, pos)
 ax = plt.gca()
 for e in G.edges:
     ax.annotate("",
-                xy=pos[e[0]], xycoords='data',
-                xytext=pos[e[1]], textcoords='data',
+                xy=pos[e[0]], xycoords='data',    # e[0]为边起点
+                xytext=pos[e[1]], textcoords='data', # e[1]为边终点
                 arrowprops=dict(arrowstyle="->", color="0.5",
                                 shrinkA=5, shrinkB=5,
                                 patchA=None, patchB=None,
