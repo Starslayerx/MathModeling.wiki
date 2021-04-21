@@ -220,8 +220,8 @@ ax.add_patch(pgon)
   - head_length: 箭"头"的长度，默认 1.5*head_width
   - shape: [‘full’, ‘left’, ‘right’]，箭头形状，默认‘full’  
 
-- 添加带箭头的注解
-该函数[详解](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.annotate.html)  
+- 添加带箭头的注解  
+该函数官网[详解](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.annotate.html)  
   ```python
   Axes.annotate(s, xy, *args, **kwargs)
   ```
@@ -253,6 +253,23 @@ ax.add_patch(pgon)
     | shrink | 箭头两端收缩的百分比（占总长） |
     | * | [ matplotlib.patches.FancyArrowPatch](https://matplotlib.org/stable/api/_as_gen/matplotlib.patches.FancyArrowPatch.html)中的关键字 |
 
+该函数可以用来给Networkx添加边
+```python
+pos = nx.spring_layout(G)
+nx.draw_networkx_nodes(G, pos)
+ax = plt.gca()
+for e in G.edges:
+    ax.annotate("",
+                xy=pos[e[0]], xycoords='data',
+                xytext=pos[e[1]], textcoords='data',
+                arrowprops=dict(arrowstyle="->", color="0.5",
+                                shrinkA=5, shrinkB=5,
+                                patchA=None, patchB=None,
+                                connectionstyle="arc3,rad=rrr".replace('rrr',str(0.3*e[2])), ),
+                )
+plt.axis('off')
+plt.show()
+```
 
 ### 绘图风格
 ```python
