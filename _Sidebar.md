@@ -39,7 +39,7 @@
 - [简单介绍](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D)
 - [颜色、标记和线类型](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E9%A2%9C%E8%89%B2%E6%A0%87%E8%AE%B0%E5%92%8C%E7%BA%BF%E7%B1%BB%E5%9E%8B)
 - [刻度、标签和图例](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E5%88%BB%E5%BA%A6%E6%A0%87%E7%AD%BE%E5%92%8C%E5%9B%BE%E4%BE%8B)
-- [合并子图](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E5%90%88%E5%B9%B6%E5%AD%90%E5%9B%BE)
+- [合并子图](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#合并子图)
 - [绘图风格](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E7%BB%98%E5%9B%BE%E9%A3%8E%E6%A0%BC)
 - [饼状图](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E9%A5%BC%E7%8A%B6%E5%9B%BE)
 - [散点图](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E6%95%A3%E7%82%B9%E5%9B%BE)
