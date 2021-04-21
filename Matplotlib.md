@@ -11,7 +11,7 @@ Matplotlib有四类基础类型的对象容器：Figure、Axes、Axis、Tick。f
 ![matplotlib_figure](https://github.com/Starslayerx/MathModeling/blob/master/resources/anatomy.webp)
 
 
-### pyplot介绍
+### 子图操作
 matplotlib绘制的图都位于figure对象中，可以使用figure方法生成一个新的图片
 ```python
 fig = plt.figure()
@@ -60,6 +60,34 @@ plt.plot(np.random.randn(50).cumsum(), 'k--')    # 直接绘制在最后一个�
   ```python
   plt.tight_layout(pad=0.4, w_pad=0.5, h_pad=1.0)
   ```
+
+### 合并子图
+```python
+x = np.linspace(0, 2 * np.pi, 200)
+y1 = np.sin(x)
+y2 = np.cos(x)
+y3 = np.sin(x*x)
+y4 = x*np.sin(x)
+
+ax1 = plt.subplot(2, 3, 1)
+ax1.plot(x, y1, 'r', label = '$sin(x)$')
+plt.legend(loc = 1) # 调整图例位置，1代表右上角
+
+ax2 = plt.subplot(2, 3, 2)
+ax2.plot(x, y2, 'b--', label = '$cos(x)$')
+plt.legend()
+
+ax3 = plt.subplot(2, 3, (3, 6)) # 3,6窗口合并
+ax3.plot(x, y3, 'k--', label = '$sin(x^2)$')
+plt.legend()
+
+ax4 = plt.subplot(2, 3, (4, 5)) # 4,5窗口合并
+ax4.plot(x, y4, 'k--', label = '$xsin(x)$')
+plt.legend()
+
+plt.show()
+```
+![combine](https://github.com/Starslayerx/MathModeling/blob/master/resources/combine.png)
 
 ### 颜色、标记和线类型
 下面是plot函数的详细介绍  
@@ -144,8 +172,33 @@ plot(x, y, linestyle, linewidth, color, marker, markersize, markeredgecolor, mar
   ```
   `legend`函数显示标签，与之前绘图添加的`label`对应，参数`loc`可以使用'best'会自动将图例放在合适的地方。
 
+- **添加图像**  
+添加图像需要生成patch(补丁)对象，并使用`ax.add_patch(shp)`将其加入子图中  
+```python
+fig = plt.figure()
+ax = fig.add_subplot(1, 1, 1)
 
-- **注释与子图加工**
+rect = plt.Rectangle((0.2, 0.75), 0.4, 0.25, color='k', alpha=0.3)
+circ = plt.Circle((0.7, 0.2), 0.15, color='b', alpha=0.3)
+pgon = plt.Polygon([[0.15, 0.15], [0.35, 0.4], [0.2, 0.6]], color='g', alpha=0.5)
+
+ax.add_patch(rect)
+ax.add_patch(circ)
+ax.add_patch(pgon)
+```
+![figure](https://github.com/Starslayerx/MathModeling/blob/master/resources/patch.png)
+
+### 轴域
+轴域axes和subplot比较像，都是figure上的图，好比画板和画纸的关系  
+- 获取当前axes对象  
+  ```python
+  plt.gca()
+  ```
+  > gca就是 get current axes
+
+
+### 注解
+- 注解  
   使用`text`方法在图中位置添加注释
   ```python
   plt.text(x, y, 'string', family='font', fontsize=n)
@@ -166,59 +219,40 @@ plot(x, y, linestyle, linewidth, color, marker, markersize, markeredgecolor, mar
   - head_width: 箭"头"的宽度，默认 3*width
   - head_length: 箭"头"的长度，默认 1.5*head_width
   - shape: [‘full’, ‘left’, ‘right’]，箭头形状，默认‘full’  
-  `annotate`方法用于直接添加带箭头的注解
+
+- 添加带箭头的注解
+该函数[详解](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.annotate.html)  
   ```python
   Axes.annotate(s, xy, *args, **kwargs)
-  ``
-  - s: 注解文本
-  - xy: (float, float) 注解的点(箭头指向)的坐标
-  - xytext:(float,float) 注释内容的坐标位置
-  - xycoords：被注释点的坐标系属性
-  - color: 设置字体颜色
+  ```
+  - s：注释文本的内容  
+  - xy：被注释的坐标点，二维元组形如(x,y)  
+  - xytext：注释文本的坐标点，也是二维元组，默认与xy相同
+  - textcoords: 注释文本的坐标系属性，默认与xycoords属性值相同，也可设为不同的值。除了允许输入xycoords的属性值，还允许输入以下两种：
+    | 属性值 | 含义 |
+    | :-: | :-: |
+    | 'offset points' | 相对于被注释点xy的偏移量（单位是点） |
+    | 'offset pixels' | 相对于被注释点xy的偏移量（单位是像素） |
+  - xycoords：被注释点的坐标系属性，允许输入的值如下  
+    | 属性值 | 含义 |
+    | :-: | :-: |
+    | 'figure points' | 以绘图区左下角为参考，单位是点数 |
+    | 'figure pixels' | 以绘图区左下角为参考，单位是像素数 |
+    | 'figure fraction' | 以绘图区左下角为参考，单位是百分比 |
+    | 'axes points' | 以子绘图区左下角为参考，单位是点数 |
+    | 'axes pixels' | 以子绘图区左下角为参考，单位是像素数 |
+    | 'axes fraction' | 以子绘图区左下角为参考，单位是百分比 |
+    | 'data' | 以被注释的坐标点xy为参考 |
+    | 'polar' | 不使用本地数据坐标系，使用极坐标系 |
+  - arrowprops：箭头的样式，dict（字典）型数据，如果该属性非空，则会在注释文本和被注释点之间画一个箭头。如果不设置'arrowstyle' 关键字，则允许包含以下关键字
+    | 关键字 | 说明 |
+    | :-: | :-: |
+    | width | 箭头的宽度（单位是点） |
+    | headwidth | 箭头头部的宽度（点） |
+    | headlength | 箭头头部的长度（点） |
+    | shrink | 箭头两端收缩的百分比（占总长） |
+    | * | [ matplotlib.patches.FancyArrowPatch](https://matplotlib.org/stable/api/_as_gen/matplotlib.patches.FancyArrowPatch.html)中的关键字 |
 
-- **添加图像**  
-添加图像需要生成patch(补丁)对象，并使用`ax.add_patch(shp)`将其加入子图中  
-```python
-fig = plt.figure()
-ax = fig.add_subplot(1, 1, 1)
-
-rect = plt.Rectangle((0.2, 0.75), 0.4, 0.25, color='k', alpha=0.3)
-circ = plt.Circle((0.7, 0.2), 0.15, color='b', alpha=0.3)
-pgon = plt.Polygon([[0.15, 0.15], [0.35, 0.4], [0.2, 0.6]], color='g', alpha=0.5)
-
-ax.add_patch(rect)
-ax.add_patch(circ)
-ax.add_patch(pgon)
-```
-![figure](https://github.com/Starslayerx/MathModeling/blob/master/resources/patch.png)
-
-### 合并子图
-```python
-x = np.linspace(0, 2 * np.pi, 200)
-y1 = np.sin(x)
-y2 = np.cos(x)
-y3 = np.sin(x*x)
-y4 = x*np.sin(x)
-
-ax1 = plt.subplot(2, 3, 1)
-ax1.plot(x, y1, 'r', label = '$sin(x)$')
-plt.legend(loc = 1) # 调整图例位置，1代表右上角
-
-ax2 = plt.subplot(2, 3, 2)
-ax2.plot(x, y2, 'b--', label = '$cos(x)$')
-plt.legend()
-
-ax3 = plt.subplot(2, 3, (3, 6)) # 3,6窗口合并
-ax3.plot(x, y3, 'k--', label = '$sin(x^2)$')
-plt.legend()
-
-ax4 = plt.subplot(2, 3, (4, 5)) # 4,5窗口合并
-ax4.plot(x, y4, 'k--', label = '$xsin(x)$')
-plt.legend()
-
-plt.show()
-```
-![combine](https://github.com/Starslayerx/MathModeling/blob/master/resources/combine.png)
 
 ### 绘图风格
 ```python
@@ -330,9 +364,6 @@ bars = plt.bar(theta,radii,width=(2*np.pi/8),bottom=0.0,color=colors)
 plt.show()
 ```
 ![bar](https://github.com/Starslayerx/MathModeling/blob/master/resources/bar.png)
-
-
-
 
 ### 三维绘图
 使用`projection='3d'`来创建一个`Axes3D`对象
