@@ -42,7 +42,7 @@
 - [刻度、标签和图例](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E5%88%BB%E5%BA%A6%E6%A0%87%E7%AD%BE%E5%92%8C%E5%9B%BE%E4%BE%8B)
 - [绘图风格](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E7%BB%98%E5%9B%BE%E9%A3%8E%E6%A0%BC)
 - [轴域](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#轴域)
-- [注释与注解](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#注释与注解)
+- [注解](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#注解)
 - [饼状图](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E9%A5%BC%E7%8A%B6%E5%9B%BE)
 - [散点图](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E6%95%A3%E7%82%B9%E5%9B%BE)
 - [向量图](https://github.com/Starslayerx/MathModeling/wiki/Matplotlib#%E5%90%91%E9%87%8F%E5%9B%BE)
