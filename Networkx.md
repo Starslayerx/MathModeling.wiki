@@ -455,3 +455,9 @@ plt.show()
   nx.eulerize(G)
   ```
   > 返回一个可重复边类型的图MultiGraph
+
+#### TSP 旅行商问题
+- 使用二元规划lingo求解，该方法只适用于规模较小的问题  
+  ```lingo
+  
+  ```
