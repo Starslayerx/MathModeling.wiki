@@ -14,6 +14,9 @@ import networkx as nx
   邻接矩阵表示了两个节点之间的关系  
   ![neighbor](https://github.com/Starslayerx/MathModeling/blob/master/resources/Neighbor_matrix.jpg)  
 
+- 距离矩阵  
+  该矩阵的i行j列为节点i和j之间的距离  
+
 - 导出矩阵  
   ```python
   nx.to_numpy_matrix(G) # 导出为numpy矩阵
@@ -456,8 +459,110 @@ plt.show()
   ```
   > 返回一个可重复边类型的图MultiGraph
 
+#### 匹配
+匹配指这个图之中，任意两条边都没有公共的顶点  
+![pipei](https://upload.wikimedia.org/wikipedia/commons/e/e1/Maximal-matching.svg)
+
+#### 哈密顿图
+哈密顿图是一个无向图，由指定的起点前往指定的终点，途中经过所有其他节点且只经过一次。在图论中是指含有哈密顿回路的图，闭合的哈密顿路径称作**哈密顿回路**（Hamiltonian cycle），含有图中所有顶点的路径称作**哈密顿路径**.
+
 #### TSP 旅行商问题
-- 使用二元规划lingo求解，该方法只适用于规模较小的问题  
-  ```lingo
-  
-  ```
+旅行商问题是这样一个问题：给定一系列城市和每对城市之间的距离，求解访问每一座城市一次并回到起始城市的最短回路。  
+
+- 克里斯托菲德斯算法  
+  克里斯托菲德斯算法 (Christofides algorithm) 是旅行商问题在度量空间（即距离对称且满足三角不等式）上的一个近似算法。   
+  该算法可以保证相对最优哈密尔顿回路长度有3/2的近似比。截至2017年，这一算法仍然是一般性旅行商问题的算法中近似比最好的结果。
+算法步骤:
+1. 构造图上的最小的生成树T  
+2. 令O为原图顶点集中在T上度数为奇数的顶点集。根据握手定理O中有偶数个顶点  
+3. 构造点集O在原完全图上的最小完美匹配M  
+4. 将 M 和 T 的边集取并，构造重图 H ，满足其每个顶点都是偶数度的  
+5. H 可以形成一个欧拉回路  
+6. 将前一步得到的图改造为一个哈密尔顿回路：只需要跳过前一步欧拉回路中重复的顶点即可  
+
+下面使用[google or-tools](https://developers.google.com/optimization)解决该问题  
+```python
+"""Simple travelling salesman problem between cities."""
+
+from ortools.constraint_solver import routing_enums_pb2
+from ortools.constraint_solver import pywrapcp
+
+
+def create_data_model():
+    """为该问题创建数据"""
+    data = {}
+    data['distance_matrix'] = [
+     [0, 7, 4, 5, 8, 6, 12, 13, 11, 18],
+     [7, 0, 3, 10, 9, 14, 5, 14, 17, 17],
+     [4, 3, 0, 5, 9, 10, 21, 8, 27, 12],
+     [5, 10, 5, 0, 14, 9, 10, 9, 23, 16],
+     [8, 9, 9, 14, 0, 7, 8, 7, 20, 19],
+     [6, 14, 10, 9, 7, 0, 13, 5, 25, 13],
+     [12, 5, 21, 10, 8, 13, 0, 23, 21, 18],
+     [13, 14, 8, 9, 7, 5, 23, 0, 18, 12],
+     [11, 17, 27, 23, 20, 25, 21, 18, 0, 16],
+     [18, 17, 12, 16, 19, 13, 18, 12, 16, 0]
+]    # 距离矩阵
+    data['num_vehicles'] = 1 # 汽车(销售员)数量
+    data['depot'] = 0 # 开始结束节点
+    return data
+
+""" 打印结果 """
+def print_solution(manager, routing, solution):
+    """Prints solution on console."""
+    print('Objective: {} miles'.format(solution.ObjectiveValue()))
+    index = routing.Start(0)
+    plan_output = 'Route for vehicle 0:\n'
+    route_distance = 0
+    while not routing.IsEnd(index):
+        plan_output += ' {} ->'.format(manager.IndexToNode(index))
+        previous_index = index
+        index = solution.Value(routing.NextVar(index))
+        route_distance += routing.GetArcCostForVehicle(previous_index, index, 0)
+    plan_output += ' {}\n'.format(manager.IndexToNode(index))
+    print(plan_output)
+    plan_output += 'Route distance: {}miles\n'.format(route_distance)
+
+
+def main():
+    """Entry point of the program."""
+    # Instantiate the data problem.
+    data = create_data_model()
+
+    # Create the routing index manager.
+    manager = pywrapcp.RoutingIndexManager(len(data['distance_matrix']),
+                                           data['num_vehicles'], data['depot'])
+
+    # Create Routing Model.
+    routing = pywrapcp.RoutingModel(manager)
+
+
+    def distance_callback(from_index, to_index):
+        """Returns the distance between the two nodes."""
+        # Convert from routing variable Index to distance matrix NodeIndex.
+        from_node = manager.IndexToNode(from_index)
+        to_node = manager.IndexToNode(to_index)
+        return data['distance_matrix'][from_node][to_node]
+
+    transit_callback_index = routing.RegisterTransitCallback(distance_callback)
+
+    # Define cost of each arc.
+    routing.SetArcCostEvaluatorOfAllVehicles(transit_callback_index)
+
+    # Setting first solution heuristic.
+    search_parameters = pywrapcp.DefaultRoutingSearchParameters()
+    search_parameters.first_solution_strategy = (
+        routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC)
+
+    # Solve the problem.
+    solution = routing.SolveWithParameters(search_parameters)
+
+    # Print solution on console.
+    if solution:
+        print_solution(manager, routing, solution)
+
+
+if __name__ == '__main__':
+    main()
+```
+
