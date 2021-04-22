@@ -565,4 +565,7 @@ def main():
 if __name__ == '__main__':
     main()
 ```
-
+扩展:  
+- [Vehicle Routing Problem](https://developers.google.com/optimization/routing/vrp) (汽车路程问题): 多个汽车到多个节点的最短路问题，当只有一个汽车时  
+- [Capacity Constraints](https://developers.google.com/optimization/routing/cvrp) (容量限制): 汽车需要在每个节点运载货物，但最大运载量有限
+- [Vehicle Routing Problem with Time Windows](https://developers.google.com/optimization/routing/vrptw) (带时间窗口的汽车路径问题): 每个节点有限制的访问时间
