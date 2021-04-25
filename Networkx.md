@@ -461,7 +461,7 @@ plt.show()
 
 #### 二分图(二部图)  
 简而言之，就是顶点集V可分割为两个互不相交的子集，并且图中每条边依附的两个顶点都分属于这两个互不相交的子集，两个子集内的顶点不相邻。  
-![bipartite](https://en.wikipedia.org/wiki/File:Simple-bipartite-graph.svg)  
+![bipartite](https://upload.wikimedia.org/wikipedia/commons/e/e8/Simple-bipartite-graph.svg)  
 ```python
   from networkx.algorithms import bipartite
 ```
