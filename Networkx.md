@@ -496,6 +496,12 @@ plt.show()
 ![pipei](https://upload.wikimedia.org/wikipedia/commons/e/e1/Maximal-matching.svg)
 - 最大基数匹配：指求出图中的一个matching，使得matching包含的边数最多。
 
+- 最大权重匹配
+  ```python
+  nx.max_weight_matching(G, maxcardinality=False, weight='weight')
+  ```
+  > 若要求最小权重匹配，将权值取负，然后求最大匹配就可以了    
+
 #### 竞赛图 tournament graph
 竞赛图是通过在无向完整图中为每个边缘分配方向而获得的有向图。  
 ![tournament](https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/4-tournament.svg/360px-4-tournament.svg.png)   
@@ -519,7 +525,7 @@ plt.show()
   克里斯托菲德斯算法 (Christofides algorithm) 是旅行商问题在度量空间（即距离对称且满足三角不等式）上的一个近似算法。   
   该算法可以保证相对最优哈密尔顿回路长度有3/2的近似比。截至2017年，这一算法仍然是一般性旅行商问题的算法中近似比最好的结果。
 算法步骤:
-1. 构造图上的最小的生成树T  
+1. 构造图上的最小的生成树T(图为完全图且满足三角不等式)  
 2. 令O为原图顶点集中在T上度数为奇数的顶点集。根据握手定理O中有偶数个顶点  
 3. 构造点集O在原完全图上的最小完美匹配M  
 4. 将 M 和 T 的边集取并，构造重图 H ，满足其每个顶点都是偶数度的  
