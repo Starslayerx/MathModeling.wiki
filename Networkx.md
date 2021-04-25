@@ -459,9 +459,43 @@ plt.show()
   ```
   > 返回一个可重复边类型的图MultiGraph
 
-#### 匹配
+#### 二分图(二部图)  
+简而言之，就是顶点集V可分割为两个互不相交的子集，并且图中每条边依附的两个顶点都分属于这两个互不相交的子集，两个子集内的顶点不相邻。  
+![bipartite](https://en.wikipedia.org/wiki/File:Simple-bipartite-graph.svg)  
+```python
+  from networkx.algorithms import bipartite
+```
+
+- 创建二部图
+  ```python
+  B = nx.Graph()
+  # 使用属性 "bipartite" 建立二部图
+  B.add_nodes_from([1, 2, 3, 4], bipartite=0)
+  B.add_nodes_from(["a", "b", "c"], bipartite=1)
+  # 边只能在两个不同集合之间
+  B.add_edges_from([(1, "a"), (1, "b"), (2, "b"), (2, "c"), (3, "c"), (4, "a")])
+  ```
+
+- 访问二部图节点集合
+  ```python
+  bottom_nodes, top_nodes = bipartite.sets(B)
+  ```
+
+- 判断是否为二部图
+  ```python
+  nx.is_bipartite(G)
+  ```
+
+- 二部图的最大(基数)匹配
+  ```python
+  nx.maximum_matching(G, top_nodes=None)
+  ```
+
+#### 匹配 Matching
 匹配指这个图之中，任意两条边都没有公共的顶点  
 ![pipei](https://upload.wikimedia.org/wikipedia/commons/e/e1/Maximal-matching.svg)
+- 最大基数匹配：指求出图中的一个matching，使得matching包含的边数最多。
+
 
 #### 哈密顿图
 哈密顿图是一个无向图，由指定的起点前往指定的终点，途中经过所有其他节点且只经过一次。在图论中是指含有哈密顿回路的图，闭合的哈密顿路径称作**哈密顿回路**（Hamiltonian cycle），含有图中所有顶点的路径称作**哈密顿路径**.
@@ -569,3 +603,8 @@ if __name__ == '__main__':
 - [Vehicle Routing Problem](https://developers.google.com/optimization/routing/vrp) (汽车路程问题): 多个汽车到多个节点的最短路问题，当只有一个汽车时  
 - [Capacity Constraints](https://developers.google.com/optimization/routing/cvrp) (容量限制): 汽车需要在每个节点运载货物，但最大运载量有限
 - [Vehicle Routing Problem with Time Windows](https://developers.google.com/optimization/routing/vrptw) (带时间窗口的汽车路径问题): 每个节点有限制的访问时间
+
+#### 中国邮递员问题 
+- 若图中有欧拉回路，因为欧拉回路通过所有的边，因此任何一个欧拉回路即为此问题的解。
+- 若图中不存在欧拉回路，其中必存在有奇数个边的端点，且这类的端点一定大于等于2个。此时将图欧拉化，然后再求欧拉回路。
+若为有权图，则每两个节点之间权为两个节点间的最短路径。  
