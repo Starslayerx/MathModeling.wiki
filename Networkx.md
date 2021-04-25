@@ -496,9 +496,21 @@ plt.show()
 ![pipei](https://upload.wikimedia.org/wikipedia/commons/e/e1/Maximal-matching.svg)
 - 最大基数匹配：指求出图中的一个matching，使得matching包含的边数最多。
 
+#### 竞赛图 tournament graph
+竞赛图是通过在无向完整图中为每个边缘分配方向而获得的有向图。  
+![tournament](https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/4-tournament.svg/360px-4-tournament.svg.png)   
+- 判断是否为竞赛图
+  ```python
+  nx.is_tournament(G)
+  ```
 
-#### 哈密顿图
+
+#### 哈密顿图 hamiltonian graph
 哈密顿图是一个无向图，由指定的起点前往指定的终点，途中经过所有其他节点且只经过一次。在图论中是指含有哈密顿回路的图，闭合的哈密顿路径称作**哈密顿回路**（Hamiltonian cycle），含有图中所有顶点的路径称作**哈密顿路径**.
+- 返回竞赛图的哈密顿图
+  ```python
+  nx.hamiltonian_path(G)
+  ```
 
 #### TSP 旅行商问题
 旅行商问题是这样一个问题：给定一系列城市和每对城市之间的距离，求解访问每一座城市一次并回到起始城市的最短回路。  
