@@ -512,6 +512,9 @@ plt.show()
   ```
   > 若要求最小权重匹配，将权值取负，然后求最大匹配就可以了    
 
+- 完美匹配：如果一个图的某个匹配中，所有的顶点都是匹配点，那么它就是一个完美匹配。
+
+
 #### 竞赛图 tournament graph
 竞赛图是通过在无向完整图中为每个边缘分配方向而获得的有向图。  
 ![tournament](https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/4-tournament.svg/360px-4-tournament.svg.png)   
