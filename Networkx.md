@@ -181,6 +181,7 @@ import networkx as nx
   ```python
   def draw_with_labels(G, pos=nx.random_layout(G)):
     nx.draw(G,pos)
+    nx.draw(G, pos, with_labels=True)
     labels = nx.get_edge_attributes(G,'weight')
     nx.draw_networkx_edge_labels(G,pos,edge_labels=labels)
     plt.show()
