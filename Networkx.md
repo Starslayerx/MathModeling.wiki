@@ -177,6 +177,15 @@ import networkx as nx
   > - ax: 可在某个轴上绘制该图(matplotlib)
   > 还可以使用with_labels等参数  
 
+- 绘制边和节点的标签
+  ```python
+  def draw_with_labels(G, pos=nx.random_layout(G)):
+    nx.draw(G,pos)
+    labels = nx.get_edge_attributes(G,'weight')
+    nx.draw_networkx_edge_labels(G,pos,edge_labels=labels)
+    plt.show()
+   ```
+
 - 详细绘图
   ```python
   nx.draw_networkx(G, pos=None, arrows=True, with_labels=True, **kwds)
