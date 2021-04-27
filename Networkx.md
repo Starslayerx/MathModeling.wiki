@@ -604,7 +604,7 @@ def main():
     # Setting first solution heuristic.
     search_parameters = pywrapcp.DefaultRoutingSearchParameters()
     search_parameters.first_solution_strategy = (
-        routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC)
+        routing_enums_pb2.FirstSolutionStrategy.CHRISTOFIDES)
 
     # Solve the problem.
     solution = routing.SolveWithParameters(search_parameters)
@@ -617,6 +617,8 @@ def main():
 if __name__ == '__main__':
     main()
 ```
+> 若要采用其他算法，可以修改[FirstSolutionStrategy](https://developers.google.com/optimization/routing/routing_options?hl=en)  
+
 扩展:  
 - [Vehicle Routing Problem](https://developers.google.com/optimization/routing/vrp) (汽车路程问题): 多个汽车到多个节点的最短路问题，当只有一个汽车时  
 - [Capacity Constraints](https://developers.google.com/optimization/routing/cvrp) (容量限制): 汽车需要在每个节点运载货物，但最大运载量有限
