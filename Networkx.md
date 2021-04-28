@@ -389,6 +389,64 @@ ER图有两个特点，n为节点数目，p为两个节点间存在一条边的�
   ```
   > 返回布尔值
 
+- 最短路应用范例(设备更新)   
+
+    | 年份 | 1 | 2 | 3 | 4 |
+    | :-: | :-: | :-: | :-: | :-: |
+    | 当年购买价格/万元 | 25 | 26 | 28 | 31 |
+    | 使用年份费用/万元 | 10 | 14 | 18 | 26 |
+    | 当年末出售价格/万元 | 20 | 16 | 13 | 11 |
+    
+    计算后得到以下表: 从i年初到j年末费用
+    | i \ j | 1 | 2 | 3 | 4 | 5 |
+    | :-: | :-: | :-: | :-: | :-: | :-: |
+    | 1 | 0  | 15 | 33 | 54 | 82 |
+    | 2 | 0 | 0  | 16 | 34 | 55 |  
+    | 3 | 0 | 0 | 0  | 18 | 36 |
+    | 4 | 0 | 0 | 0 | 0  | 21 |
+    | 5 | 0 | 0 | 0 | 0  | 0  |
+    我们可以构造以下有向图
+    ```python
+    import numpy as np
+
+    M = np.zeros((5,5))
+    buy = np.array([25, 26, 28, 31])
+    repail = np.array([10, 14, 18, 26])
+    sell = np.array([20, 16, 13, 11])
+    
+    spent_year = list()
+    def years(repail, sell):
+        for i in range(len(repail)):
+            spent_year.append(np.sum(repail[:i+1]) - sell[i])
+        return spent_year
+
+    spent_year = years(repail, sell)
+
+    for i in range(len(buy)):
+        for j in range(len(buy) + 1):
+            if i < j:
+                M[i, j] = buy[i] + spent_year[j-i-1]
+    
+    path = nx.shortest_path(D, source=0, target=4, weight='weight', method='dijkstra')
+    print('Least fee year:', [i+1 for i in list(path)])
+    
+    fee = nx.shortest_path_length(D, 0, 4, weight='weight')
+    print('最小费用:', fee)
+    ```
+    ```python
+    import matplotlib.pyplot as plt
+    %matplotlib inline
+    import networkx as nx
+    D = nx.DiGraph(M)
+    def draw_with_labels(D, pos=nx.shell_layout(D)):
+        nx.draw(D,pos)
+        nx.draw(D, pos, with_labels=True)
+        labels = nx.get_edge_attributes(D,'weight')
+        nx.draw_networkx_edge_labels(D,pos,edge_labels=labels)
+        plt.show()
+    draw_with_labels(D)
+    ```
+
 #### 最小生成树🌳
 最小生成树可以用来解决最短路程类问题，给定地点，要求每个点间可达，求最短路程  
 - kruskal算法  
@@ -522,7 +580,6 @@ plt.show()
   ```python
   nx.is_tournament(G)
   ```
-
 
 #### 哈密顿图 hamiltonian graph
 哈密顿图是一个无向图，由指定的起点前往指定的终点，途中经过所有其他节点且只经过一次。在图论中是指含有哈密顿回路的图，闭合的哈密顿路径称作**哈密顿回路**（Hamiltonian cycle），含有图中所有顶点的路径称作**哈密顿路径**.
