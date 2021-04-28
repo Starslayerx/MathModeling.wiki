@@ -20,7 +20,15 @@
 - [边](https://github.com/Starslayerx/MathModeling/wiki/Networkx#边)
 - [绘图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#绘图)
 - [特殊图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#特殊图)
-- [算法](https://github.com/Starslayerx/MathModeling/wiki/Networkx#算法)
+- [最短路径](https://github.com/Starslayerx/MathModeling/wiki/Networkx#最短路径)
+- [最小生成树](https://github.com/Starslayerx/MathModeling/wiki/Networkx#最小生成树)
+- [欧拉图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#欧拉图)
+- [二分图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#二分图)
+- [匹配](https://github.com/Starslayerx/MathModeling/wiki/Networkx#匹配)
+- [竞赛图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#竞赛图)
+- [哈密顿图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#哈密顿图)
+- [旅行商问题](https://github.com/Starslayerx/MathModeling/wiki/Networkx#旅行商问题)
+- [中国邮递员问题](https://github.com/Starslayerx/MathModeling/wiki/Networkx#中国邮递员问题)
 
 
 ### [Pandas](https://github.com/Starslayerx/MathModeling/wiki/Pandas)
