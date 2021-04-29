@@ -566,6 +566,7 @@ plt.show()
 
 - 最大权重匹配
   ```python
+  # 这个函数是近似算法
   nx.max_weight_matching(G, maxcardinality=False, weight='weight')
   ```
   > 若要求最小权重匹配，将权值取负，然后求最大匹配就可以了    
