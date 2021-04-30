@@ -23,12 +23,12 @@
 - [最短路径](https://github.com/Starslayerx/MathModeling/wiki/Networkx#最短路径)
 - [最小生成树](https://github.com/Starslayerx/MathModeling/wiki/Networkx#最小生成树🌳)
 - [欧拉图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#欧拉图)
-- [二分图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#二分图(二部图))
-- [匹配](https://github.com/Starslayerx/MathModeling/wiki/Networkx#匹配 Matching)
+- [二分图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#二分图\(二部图\))
+- [匹配](https://github.com/Starslayerx/MathModeling/wiki/Networkx#匹配Matching)
 - [匈牙利算法](https://github.com/Starslayerx/MathModeling/wiki/Networkx#匈牙利算法)
-- [竞赛图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#竞赛图 tournament graph)
-- [哈密顿图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#哈密顿图 hamiltonian graph)
-- [旅行商问题](https://github.com/Starslayerx/MathModeling/wiki/Networkx#TSP 旅行商问题)
+- [竞赛图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#竞赛图tournamentgraph)
+- [哈密顿图](https://github.com/Starslayerx/MathModeling/wiki/Networkx#哈密顿图hamiltoniangraph)
+- [旅行商问题](https://github.com/Starslayerx/MathModeling/wiki/Networkx#TSP旅行商问题)
 - [中国邮递员问题](https://github.com/Starslayerx/MathModeling/wiki/Networkx#中国邮递员问题)
 
 
