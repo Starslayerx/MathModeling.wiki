@@ -358,7 +358,7 @@ dijkstra算法用于求一个节点到其余节点的最短路径，且边权要
 - 更新最短路：添加相邻节点，根据目前点的最短路，加上相邻节点的边的权重，若得到的距离小于目前该节点的距离，则更新该节点的距离，并标记其后面节点为当前节点
 不断重复后面两步，直到要求的节点被收录到最优路径里为止
 
-####贝尔曼-福特算法 Bellman–Ford algorithm
+#### 贝尔曼-福特算法 Bellman–Ford algorithm
 贝尔曼-福特算法与迪科斯彻算法类似，都以松弛操作为基础，即估计的最短路径值渐渐地被更加准确的值替代，直至得到最优解。
 
 1. 求两个节点之间的最短路径
@@ -394,7 +394,7 @@ dijkstra算法用于求一个节点到其余节点的最短路径，且边权要
   ![average_shortest_path](https://github.com/Starslayerx/MathModeling/blob/master/resources/average_shortest_path.png)
 
 5. 判断两节点之间是否存在通路
-  ```pythob
+  ```python
   nx.has_path(G, source, target)
   ```
   > 返回布尔值
@@ -461,7 +461,7 @@ dijkstra算法用于求一个节点到其余节点的最短路径，且边权要
 #### 最小生成树🌳
 最小生成树可以用来解决最短路程类问题，给定地点，要求每个点间可达，求最短路程  
 - kruskal算法  
-  该算法就是将节点间的距离排序，依次选取最短的边，并且保证不构成回路，否则不选择该点，最后得到n-1条边后就的到了最小生成数
+  该算法就是将节点间的距离排序，依次选取最短的边，并且保证不构成回路，否则不选择该点，最后得到n-1条边后就的到了最小生成数  
 
 ```python
 nx.minimum_spanning_tree(G, weight='weight', algorithm='kruskal', ignore_nan=False)
@@ -647,7 +647,7 @@ plt.show()
 
 下面使用[google or-tools](https://developers.google.com/optimization)解决该问题  
 ```python
-"""Simple travelling salesman problem between cities."""
+"""Simple traveling salesman problem between cities."""
 
 from ortools.constraint_solver import routing_enums_pb2
 from ortools.constraint_solver import pywrapcp
