@@ -137,7 +137,7 @@ plot(x, y, linestyle, linewidth, color, marker, markersize, markeredgecolor, mar
 |  | d | 钻石 |
 |  | h | 六角形 |
 |  | + | 加号 |
-|  | | | 竖线 |
+|  | \| | 竖线 |
 |  | ^ < > | 各种三角形 |
 | | 1234 | Tropod向上下左右各个方向 |
 > 特殊属性 drawstyle='steps-post'绘制梯形图形
