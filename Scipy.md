@@ -131,7 +131,16 @@ $$f(x) = \frac{exp(-x^2/2)}{\sqrt{2\pi}}$$
   ```python
   norm.cdf(x, loc=0, scale=1)
   ```
-
+1. 设$X\sim N(3,5^2)$，求$P(2<X<6)$
+  ```python
+  norm.cdf(6, 3, 5) - norm.cdf(2, 3, 5)
+  ```
+2. $P(-3c<X<2c)=0.6$，求c
+  ```python
+  from scipy.optimize import fsolve
+  f = lambda c: norm.cdf(2*c, 3, 5) - norm.cdf(-3*c, 3, 5) - 0.6
+  fsolve(f, 0)
+  ```
 - 概率密度函数（Probability Density Function） 
   ```python
   norm.pdf(x, loc=0, scale=1)
