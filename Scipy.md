@@ -121,6 +121,7 @@ Iterations: 4
 其中，slack为两个0，说明约束条件为紧约束，即最优解的约束达到了边界，所以当约束边界变大时，最优解会更小(相反更大)
 
 ### 概率论与数理统计
+更多分布函数见[scipy.stats](https://docs.scipy.org/doc/scipy/reference/stats.html)
 #### 随机变量的概率计算  
 标准正态分布密度函数 [官网文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html)
 ```python
