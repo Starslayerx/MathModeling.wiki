@@ -121,5 +121,20 @@ Iterations: 4
 其中，slack为两个0，说明约束条件为紧约束，即最优解的约束达到了边界，所以当约束边界变大时，最优解会更小(相反更大)
 
 ### 概率论与数理统计
-- 随机变量的概率计算  
-  设$X \sim N(3,5^2)$,1.求$ p(-3c<X<2c)=0.6 $, 2.有$p(-3c<X<2c)=0.6$，求c?
+#### 随机变量的概率计算  
+标准正态分布密度函数  
+$$f(x) = \frac{exp(-x^2/2)}{\sqrt{2*\pi}}$$
+- 计算累积标准正态分布函数 (Cumulative Distribution Function)
+  ```python
+  norm.cdf 
+  ```
+
+- 概率密度函数（Probability Density Function） 
+```python
+norm.cdf 
+```
+
+- 百分点函数，概率密度函数的积分值 (Percent Point Function) 
+```python
+norm.ppf 
+```
