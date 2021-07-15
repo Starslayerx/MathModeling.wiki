@@ -122,19 +122,22 @@ Iterations: 4
 
 ### 概率论与数理统计
 #### 随机变量的概率计算  
-标准正态分布密度函数  
+标准正态分布密度函数 [官网文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html)
+```python
+from scipy.stats import norm
+```
 $$f(x) = \frac{exp(-x^2/2)}{\sqrt{2\pi}}$$
-- 计算累积标准正态分布函数 (Cumulative Distribution Function)
+- 分布函数 (Cumulative Distribution Function)
   ```python
-  norm.cdf 
+  norm.cdf(x, loc=0, scale=1)
   ```
 
 - 概率密度函数（Probability Density Function） 
   ```python
-  norm.cdf 
+  norm.pdf(x, loc=0, scale=1)
   ```
 
 - 百分点函数，概率密度函数的积分值 (Percent Point Function) 
   ```python
-  norm.ppf 
+  norm.ppf(q, loc=0, scale=1)
   ```
