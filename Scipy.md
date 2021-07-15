@@ -135,7 +135,7 @@ $$f(x) = \frac{exp(-x^2/2)}{\sqrt{2\pi}}$$
     ```python
     norm.cdf(6, 3, 5) - norm.cdf(2, 3, 5)
     ```
-2. $P(-3c<X<2c)=0.6$，求c?
+2. $P(-3c<X<2c)=0.6$，求$c$?
     ```python
     from scipy.optimize import fsolve
     f = lambda c: norm.cdf(2*c, 3, 5) - norm.cdf(-3*c, 3, 5) - 0.6
@@ -150,3 +150,22 @@ $$f(x) = \frac{exp(-x^2/2)}{\sqrt{2\pi}}$$
   ```python
   norm.ppf(q, loc=0, scale=1)
   ```
+求标准正态分布下，$\alpha = 0.1$时，上$\alpha$分位数?
+```python
+norm.ppf(1-0.001, 0, 1) # 上分位数
+```
+画出结果
+```python
+x = np.linspace(-4, 4, 100) # x范围
+y = norm.pdf(x, 0, 1)       # 计算标准正态分布的y值
+plt.plot(x, y)
+
+x2 = np.linspace(norm.ppf(1 - 0.1, 0, 1), 4, 100)
+y2 = norm.pdf(x2)
+plt.fill_between(x2, 0, y2, facecolor='orange') # 填充
+plt.plot([-4, 4], [0, 0], color='black')
+
+plt.text(1.9, 0.07, '$\leftarrow \\alpha $=0.1', size=14) # 注释
+plt.show()
+```
+![norm.pdf](https://github.com/Starslayerx/MathModeling/blob/master/resources/norm_pdf.png)
