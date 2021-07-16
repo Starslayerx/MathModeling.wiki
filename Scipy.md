@@ -170,3 +170,13 @@ plt.text(1.9, 0.07, '$\leftarrow \\alpha $=0.1', size=14) # 注释
 plt.show()
 ```
 ![norm.pdf](https://github.com/Starslayerx/MathModeling/blob/master/resources/norm_pdf.png)
+
+- 计算(二项)分布的均值、方差、偏度和峰度
+  ```python
+  from scipy.stats import binom
+  binom.stats(n, p, moments = 'mvsk')
+  ```
+  Eg: 计算b(20,0.8)的均值、方差、偏度和峰度
+  ```python
+  mean, variance, skewness, kurtosis = binom.stats(20, o.8, moments = 'mvsk')
+  ```
