@@ -4,6 +4,10 @@
 ```python
 import matplotlib.pyplot as plt
 %matplotlib inline    # %matplotlib widget 交互式
+
+# 修正字体
+plt.rcParams['font.sans-serif']=['SimHei'] # 用来正常显示中文标签(若系统没有该字体要下载安装)
+plt.rcParams['axes.unicode_minus']=False # 用来正常显示负号
 ```
 
 ## 简单介绍
